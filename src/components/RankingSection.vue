@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import AsciiHeading from '@/components/AsciiHeading.vue'
 import SmartImage from '@/components/SmartImage.vue'
 import type { Game, ResolvedTab } from '@/types/content'
@@ -12,49 +12,27 @@ const props = withDefaults(
   }>(),
   {
     title: '热门榜单',
-    subtitle: '编辑手工挑选与排序的精选名单',
+    subtitle: '编辑精选名单 · 鼠标悬停查看详细信息',
   },
 )
 
 const activeTab = ref(0)
-const activeRow = ref(0)
-
-watch(
-  () => props.tabs,
-  () => {
-    if (activeTab.value > props.tabs.length - 1) activeTab.value = 0
-    activeRow.value = 0
-  },
-  { deep: true },
-)
+const hovered = ref<number | null>(null)
+const popStyle = ref<Record<string, string> | null>(null)
+const popVisible = ref(false)
+const popEl = ref<HTMLElement | null>(null)
+let rafId = 0
 
 const currentTab = computed<ResolvedTab | undefined>(() => props.tabs[activeTab.value])
 const currentGames = computed<Game[]>(() => currentTab.value?.games || [])
-const previewGame = computed<Game | undefined>(() => currentGames.value[activeRow.value] || currentGames.value[0])
 
-function pad(n: number): string {
-  return String(n).padStart(2, '0')
-}
+const popGame = computed<Game | null>(() => {
+  if (hovered.value === null) return null
+  return currentGames.value[hovered.value] || null
+})
 
-function isActive(game: Game): boolean {
-  return Boolean(previewGame.value && previewGame.value.slug === game.slug)
-}
-
-function selectTab(index: number) {
-  activeTab.value = index
-  activeRow.value = 0
-}
-
-function rowMeta(game: Game): string {
-  const parts: string[] = []
-  if (game.platform) parts.push(game.platform)
-  const tags = game.tags.slice(0, 2).join(' / ')
-  if (tags) parts.push(tags)
-  return parts.join('  ·  ')
-}
-
-const previewFacts = computed(() => {
-  const game = previewGame.value
+const popFacts = computed(() => {
+  const game = popGame.value
   if (!game) return []
   const items: Array<{ label: string; value: string }> = []
   if (game.platform) items.push({ label: '平台', value: game.platform })
@@ -64,7 +42,109 @@ const previewFacts = computed(() => {
   return items
 })
 
-const previewShots = computed(() => (previewGame.value ? previewGame.value.gallery.slice(0, 3) : []))
+function pad(n: number): string {
+  return String(n).padStart(2, '0')
+}
+
+function rowMeta(game: Game): string {
+  const parts: string[] = []
+  if (game.platform) parts.push(game.platform)
+  const tags = game.tags.slice(0, 3).join(' / ')
+  if (tags) parts.push(tags)
+  return parts.join('  ·  ')
+}
+
+function cancelRaf(): void {
+  if (rafId) {
+    cancelAnimationFrame(rafId)
+    rafId = 0
+  }
+}
+
+function hidePopover(): void {
+  cancelRaf()
+  hovered.value = null
+  popVisible.value = false
+  popStyle.value = null
+}
+
+function hidePopoverFor(index: number): void {
+  if (hovered.value === index) hidePopover()
+}
+
+function selectTab(index: number): void {
+  activeTab.value = index
+  hidePopover()
+}
+
+async function showPopover(index: number, event: Event): Promise<void> {
+  if (typeof window === 'undefined') return
+  // 触屏设备没有真正的悬停，不弹出浮层（直接点击进入详情页）
+  if (window.matchMedia('(hover: none)').matches) return
+  const el = (event.currentTarget as HTMLElement | null) || null
+  if (!el) return
+
+  cancelRaf()
+  hovered.value = index
+  popVisible.value = false
+  // 先固定最终宽度再测量高度，保证换行后的真实高度参与上下翻转判断
+  const vw = window.innerWidth
+  const vh = window.innerHeight
+  const margin = 16
+  const gap = 8
+  const width = Math.min(380, vw - margin * 2)
+  popStyle.value = { left: '0px', top: '0px', width: `${width}px` }
+  await nextTick()
+
+  if (hovered.value !== index) return
+  const pop = popEl.value
+  if (!pop) return
+
+  const rect = el.getBoundingClientRect()
+  const height = pop.offsetHeight
+  let left = rect.right - width
+  left = Math.max(margin, Math.min(left, vw - width - margin))
+  let top = rect.bottom + gap
+  if (top + height > vh - margin) {
+    const above = rect.top - height - gap
+    top = above >= margin ? above : Math.max(margin, vh - height - margin)
+  }
+
+  popStyle.value = {
+    left: `${Math.round(left)}px`,
+    top: `${Math.round(top)}px`,
+    width: `${width}px`,
+  }
+
+  rafId = requestAnimationFrame(() => {
+    rafId = 0
+    if (hovered.value === index) popVisible.value = true
+  })
+}
+
+function onViewportChange(): void {
+  if (hovered.value !== null) hidePopover()
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', onViewportChange, true)
+  window.addEventListener('resize', onViewportChange)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onViewportChange, true)
+  window.removeEventListener('resize', onViewportChange)
+  cancelRaf()
+})
+
+watch(
+  () => props.tabs,
+  () => {
+    activeTab.value = 0
+    hidePopover()
+  },
+  { deep: true },
+)
 </script>
 
 <template>
@@ -109,12 +189,15 @@ const previewShots = computed(() => (previewGame.value ? previewGame.value.galle
             :key="game.slug"
             :to="`/game/${game.slug}`"
             class="rank-row"
-            :class="{ 'is-active': isActive(game) }"
+            :class="{ 'is-active': hovered === i }"
             :aria-label="`${game.title}，${game.platform || '未填写平台'}，查看详情`"
-            @mouseenter="activeRow = i"
-            @focus="activeRow = i"
+            @mouseenter="showPopover(i, $event)"
+            @mouseleave="hidePopoverFor(i)"
+            @focus="showPopover(i, $event)"
+            @blur="hidePopoverFor(i)"
           >
             <span class="rank-row__index" aria-hidden="true">{{ pad(i + 1) }}</span>
+            <SmartImage class="rank-row__thumb" :src="game.cover" :alt="`《${game.title}》缩略图`" loading="lazy" />
             <span class="rank-row__body">
               <span class="rank-row__title">{{ game.title }}</span>
               <span v-if="rowMeta(game)" class="rank-row__meta">{{ rowMeta(game) }}</span>
@@ -122,36 +205,6 @@ const previewShots = computed(() => (previewGame.value ? previewGame.value.galle
             <span class="rank-row__arrow" aria-hidden="true">→</span>
           </RouterLink>
         </div>
-
-        <aside v-if="previewGame" class="ranking__preview" aria-live="polite">
-          <RouterLink :to="`/game/${previewGame.slug}`" class="preview__cover-link" :aria-label="`查看《${previewGame.title}》详情`">
-            <SmartImage class="preview__cover" :src="previewGame.cover" :alt="`《${previewGame.title}》封面`" loading="lazy" />
-          </RouterLink>
-          <RouterLink :to="`/game/${previewGame.slug}`" class="preview__title">{{ previewGame.title }}</RouterLink>
-          <p v-if="previewGame.subtitle" class="preview__subtitle">{{ previewGame.subtitle }}</p>
-          <p v-if="previewGame.summary" class="preview__summary">{{ previewGame.summary }}</p>
-          <div v-if="previewGame.tags.length" class="preview__tags">
-            <span v-for="tag in previewGame.tags.slice(0, 4)" :key="tag" class="tag">{{ tag }}</span>
-          </div>
-          <dl v-if="previewFacts.length" class="preview__facts">
-            <div v-for="fact in previewFacts" :key="fact.label" class="preview__fact">
-              <dt class="fact__label">{{ fact.label }}</dt>
-              <dd class="fact__value">{{ fact.value }}</dd>
-            </div>
-          </dl>
-          <div v-if="previewShots.length" class="preview__shots">
-            <figure v-for="(shot, i) in previewShots" :key="i" class="preview__figure">
-              <SmartImage
-                class="preview__shot"
-                :src="shot.src"
-                :alt="shot.alt || shot.caption || `《${previewGame.title}》截图 ${i + 1}`"
-                loading="lazy"
-              />
-              <figcaption class="preview__shot-cap">Fig {{ i + 1 }}. {{ shot.caption || shot.alt || `${previewGame.title} 截图` }}</figcaption>
-            </figure>
-          </div>
-          <RouterLink :to="`/game/${previewGame.slug}`" class="preview__more">查看详情与下载 →</RouterLink>
-        </aside>
       </div>
 
       <div v-else class="empty">
@@ -164,5 +217,37 @@ const previewShots = computed(() => (previewGame.value ? previewGame.value.galle
       <strong>[!] 还没有榜单</strong>
       在 <code>homepage.json</code> 的 <code>tabs</code> 里添加至少一个榜单，并写入要展示的游戏 slug。
     </div>
+
+    <!-- 悬停 / 聚焦时弹出的详细信息卡（不占布局，移开后消失） -->
+    <Teleport to="body">
+      <div
+        v-if="popGame"
+        ref="popEl"
+        class="rank-pop"
+        :class="{ 'is-visible': popVisible }"
+        :style="popStyle || undefined"
+        role="tooltip"
+      >
+        <p class="rank-pop__label" aria-hidden="true">[+] 游戏详情</p>
+        <div class="rank-pop__head">
+          <SmartImage class="rank-pop__cover" :src="popGame.cover" :alt="`《${popGame.title}》封面`" />
+          <div class="rank-pop__headtext">
+            <div class="rank-pop__title">{{ popGame.title }}</div>
+            <div v-if="popGame.subtitle" class="rank-pop__subtitle">{{ popGame.subtitle }}</div>
+          </div>
+        </div>
+        <p v-if="popGame.summary" class="rank-pop__summary">{{ popGame.summary }}</p>
+        <div v-if="popGame.tags.length" class="rank-pop__tags">
+          <span v-for="tag in popGame.tags.slice(0, 5)" :key="tag" class="tag">{{ tag }}</span>
+        </div>
+        <dl v-if="popFacts.length" class="rank-pop__facts">
+          <div v-for="fact in popFacts" :key="fact.label" class="rank-pop__fact">
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        </dl>
+        <p class="rank-pop__hint">点击条目查看完整详情与下载 →</p>
+      </div>
+    </Teleport>
   </section>
 </template>
