@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="s3bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#090720"/>
+      <stop offset=".55" stop-color="#17123f"/>
+      <stop offset="1" stop-color="#0d0a24"/>
+    </linearGradient>
+    <radialGradient id="s3vig" cx=".5" cy=".45" r=".75">
+      <stop offset="0" stop-color="#3d2a8a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#070614" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s3card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2360"/>
+      <stop offset="1" stop-color="#141033"/>
+    </linearGradient>
+    <linearGradient id="s3card2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a56"/>
+      <stop offset="1" stop-color="#0b1c36"/>
+    </linearGradient>
+    <linearGradient id="s3card3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a1f55"/>
+      <stop offset="1" stop-color="#1b0f2c"/>
+    </linearGradient>
+    <linearGradient id="s3path" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7dffd8"/>
+      <stop offset="1" stop-color="#ffcf4d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#s3bg)"/>
+  <rect width="1280" height="720" fill="url(#s3vig)"/>
+
+  <!-- stars -->
+  <g fill="#fff">
+    <circle cx="70" cy="80" r="2"/><circle cx="180" cy="140" r="1.4"/><circle cx="300" cy="60" r="2.2"/><circle cx="430" cy="110" r="1.3"/>
+    <circle cx="600" cy="50" r="1.8"/><circle cx="760" cy="120" r="1.4"/><circle cx="930" cy="60" r="2"/><circle cx="1100" cy="120" r="1.5"/>
+    <circle cx="1200" cy="60" r="1.8"/><circle cx="1020" cy="640" r="1.5"/><circle cx="340" cy="660" r="1.8"/><circle cx="150" cy="600" r="1.3"/>
+    <circle cx="86" cy="360" r="1.4"/><circle cx="1210" cy="380" r="1.5"/><circle cx="640" cy="640" r="1.2"/><circle cx="880" cy="690" r="1.4"/>
+  </g>
+  <g fill="#9ff4ff" opacity=".8">
+    <path d="M1150 180l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+    <path d="M120 220l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+  </g>
+
+  <!-- title -->
+  <g font-family="Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif" text-anchor="middle">
+    <text x="640" y="104" font-size="18" font-weight="700" letter-spacing="6" fill="#7dffd8">STAR MAP · 星图</text>
+    <text x="640" y="160" font-size="44" font-weight="900" fill="#ffffff" letter-spacing="4">选择下一个世界</text>
+    <text x="640" y="196" font-size="17" fill="#8b929a">已点亮 2 / 12 个星图节点</text>
+  </g>
+
+  <!-- connecting path -->
+  <path d="M258 430C380 430 390 470 520 470s130-50 240-50 130 60 262 60" fill="none" stroke="url(#s3path)" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round" opacity=".8"/>
+
+  <!-- world card 1 -->
+  <g transform="translate(110 280)">
+    <rect width="280" height="300" rx="6" fill="url(#s3card)" stroke="#7dffd8" stroke-width="2"/>
+    <g transform="translate(0 0)">
+      <rect width="280" height="142" rx="6" fill="#231a5a"/>
+      <circle cx="214" cy="46" r="28" fill="#ffe6a8"/>
+      <path d="M0 116c46-28 84-36 128-14 42 20 82 4 152-26v66H0z" fill="#3b2a86"/>
+      <path d="M0 132c56-22 110-8 170-20 40-8 80-14 110-18v48H0z" fill="#1a1344"/>
+      <g transform="translate(84 70) scale(.72)">
+        <ellipse cx="4" cy="30" rx="34" ry="30" fill="#f4f0ff"/>
+        <path d="M-22 10l-8-26 22 14zM28 8l10-25-24 13z" fill="#f4f0ff"/>
+        <circle cx="-9" cy="26" r="5" fill="#231942"/><circle cx="17" cy="26" r="5" fill="#231942"/>
+        <path d="M-26 48c16 8 44 10 62 2l2 9c-20 9-48 7-66-2z" fill="#ffcf4d"/>
+      </g>
+      <g transform="translate(176 92)"><path d="M0-12l4 8 9 1-6.5 6 1.6 8L0 6-7.1 11l1.6-8L-12-3l9-1z" fill="#ffe98a"/></g>
+    </g>
+    <text x="24" y="182" font-size="24" font-weight="700" fill="#ffffff">1-1 ~ 1-4 · 月桂平原</text>
+    <text x="24" y="212" font-size="15" fill="#c6d4df">星光草原上的第一段旅程</text>
+    <g transform="translate(24 240)">
+      <text x="0" y="14" font-size="15" font-weight="700" fill="#7dffd8">已通关 · ★★★</text>
+      <rect x="150" y="-2" width="82" height="26" rx="3" fill="#2bb59a"/>
+      <text x="191" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#06221f">重玩</text>
+    </g>
+  </g>
+
+  <!-- world card 2 (current / locked-next highlighted) -->
+  <g transform="translate(500 250)">
+    <rect width="280" height="330" rx="6" fill="url(#s3card2)" stroke="#ffcf4d" stroke-width="3"/>
+    <rect x="-1" y="-1" width="282" height="34" rx="6" fill="#ffcf4d"/>
+    <text x="140" y="23" text-anchor="middle" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#2a1d00" letter-spacing="2">当前进度</text>
+    <g transform="translate(0 34)">
+      <rect width="280" height="140" fill="#0c2a45"/>
+      <g opacity=".9">
+        <path d="M40 140V88l14-26 12 24 16-46 16 44 16-40 18 48 18-22 16 30 16-18 18 20 18-8 20 10 20-6v40z" fill="#1b4a63"/>
+      </g>
+      <path d="M120 50l-6 54 24 30 22-34-10-50z" fill="#8df7ff" opacity=".9"/>
+      <path d="M176 70l-4 34 16 18 14-22-8-30z" fill="#ff8fe0" opacity=".9"/>
+      <ellipse cx="140" cy="118" rx="110" ry="24" fill="#35d6d0" opacity=".3"/>
+    </g>
+    <text x="24" y="216" font-size="24" font-weight="700" fill="#ffffff">2-1 ~ 2-5 · 水晶回廊</text>
+    <text x="24" y="246" font-size="15" fill="#c6d4df">发光水晶与会消失的浮空平台</text>
+    <g transform="translate(24 276)">
+      <rect width="232" height="38" rx="3" fill="#5c7e10"/>
+      <text x="116" y="25" text-anchor="middle" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#ffffff">继续冒险 →</text>
+    </g>
+  </g>
+
+  <!-- world card 3 locked -->
+  <g transform="translate(890 280)">
+    <rect width="280" height="300" rx="6" fill="url(#s3card3)" stroke="#4d3870" stroke-width="2" opacity=".85"/>
+    <g transform="translate(0 0)" opacity=".8">
+      <rect width="280" height="142" rx="6" fill="#2c1442"/>
+      <circle cx="70" cy="50" r="30" fill="#ffb07a" opacity=".85"/>
+      <path d="M0 120l44-40 34 22 40-50 44 46 30-22 38 30 50-26v62H0z" fill="#55216b"/>
+      <g transform="translate(140 70)" fill="#1a0c2a">
+        <rect x="-18" y="0" width="36" height="30" rx="5"/>
+        <path d="M-12 2v-10a12 12 0 0124 0v10" fill="none" stroke="#1a0c2a" stroke-width="6"/>
+      </g>
+    </g>
+    <text x="24" y="182" font-size="24" font-weight="700" fill="#d9c8f5">3-1 ~ 3-6 · 极光之巅</text>
+    <text x="24" y="212" font-size="15" fill="#9b8cba">集齐 40 颗星尘后解锁</text>
+    <g transform="translate(24 240)">
+      <rect width="232" height="10" rx="5" fill="#1a0c2a"/>
+      <rect width="122" height="10" rx="5" fill="#9d7bff"/>
+      <text x="0" y="42" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#c6d4df">星尘 128 / 240</text>
+    </g>
+  </g>
+
+  <!-- footer hint -->
+  <g font-family="Arial, 'Microsoft YaHei', sans-serif" text-anchor="middle">
+    <text x="640" y="664" font-size="15" fill="#8b929a">← → 选择世界　Enter 进入　Esc 返回标题</text>
+  </g>
+</svg>

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="s1sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0826"/>
+      <stop offset=".5" stop-color="#2c1a6c"/>
+      <stop offset=".85" stop-color="#8a3c9e"/>
+      <stop offset="1" stop-color="#f0919f"/>
+    </linearGradient>
+    <linearGradient id="s1hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1b5e"/>
+      <stop offset="1" stop-color="#130d30"/>
+    </linearGradient>
+    <linearGradient id="s1plat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8bffe0"/>
+      <stop offset=".25" stop-color="#2bb59a"/>
+      <stop offset="1" stop-color="#0f4254"/>
+    </linearGradient>
+    <radialGradient id="s1glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe98a" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#ffd45a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffd45a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s1hud" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#05030f" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#05030f" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#s1sky)"/>
+  <ellipse cx="900" cy="300" rx="420" ry="120" fill="#7dffd8" opacity=".1"/>
+  <ellipse cx="300" cy="400" rx="380" ry="110" fill="#ff6fb5" opacity=".14"/>
+
+  <!-- stars -->
+  <g fill="#fff">
+    <circle cx="90" cy="110" r="2"/><circle cx="220" cy="70" r="1.5"/><circle cx="360" cy="150" r="2.2"/><circle cx="520" cy="80" r="1.4"/>
+    <circle cx="660" cy="180" r="1.8"/><circle cx="800" cy="90" r="2"/><circle cx="950" cy="150" r="1.3"/><circle cx="1080" cy="80" r="2.2"/>
+    <circle cx="1180" cy="200" r="1.6"/><circle cx="1230" cy="110" r="1.3"/><circle cx="450" cy="240" r="1.4"/><circle cx="150" cy="260" r="1.8"/>
+    <circle cx="600" cy="300" r="1.2"/><circle cx="1020" cy="260" r="1.5"/><circle cx="760" cy="330" r="1.3"/>
+  </g>
+  <g fill="#9ff4ff">
+    <path d="M1130 148l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+    <path d="M540 120l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".8"/>
+    <path d="M260 180l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".8"/>
+  </g>
+
+  <!-- moon -->
+  <g transform="translate(1080 130)">
+    <circle r="58" fill="#ffe6a8" opacity=".92"/>
+    <circle cx="-18" cy="-12" r="10" fill="#f0c97a" opacity=".6"/>
+    <circle cx="20" cy="16" r="14" fill="#f0c97a" opacity=".5"/>
+    <circle cx="16" cy="-26" r="6" fill="#f0c97a" opacity=".55"/>
+    <circle r="80" fill="none" stroke="#ffe6a8" stroke-width="2" opacity=".25"/>
+  </g>
+
+  <!-- far hills -->
+  <path d="M0 520c140-70 260-50 400-24 140 26 240-50 400-40 160 10 280 80 480 44v220H0z" fill="url(#s1hill)"/>
+  <path d="M0 600c180-30 320 14 520-4 220-20 380 20 760-28v152H0z" fill="#0d0822"/>
+
+  <!-- platforms -->
+  <g transform="translate(760 250)">
+    <rect width="250" height="30" rx="3" fill="url(#s1plat)"/>
+    <path d="M30 30l34 40 24-40zM160 30l26 32 18-32z" fill="#0f4254" opacity=".85"/>
+    <rect x="18" y="-14" width="214" height="14" rx="3" fill="#bff9ee" opacity=".35"/>
+  </g>
+  <g transform="translate(470 430)">
+    <rect width="200" height="26" rx="3" fill="url(#s1plat)"/>
+    <path d="M24 26l28 32 18-32zM126 26l20 24 14-24z" fill="#0f4254" opacity=".85"/>
+  </g>
+  <g transform="translate(900 500)">
+    <rect width="230" height="26" rx="3" fill="url(#s1plat)"/>
+    <path d="M26 26l28 32 18-32zM150 26l22 26 14-26z" fill="#0f4254" opacity=".85"/>
+  </g>
+  <g transform="translate(90 560)">
+    <rect width="260" height="26" rx="3" fill="url(#s1plat)"/>
+    <path d="M28 26l30 34 18-34zM166 26l24 28 16-28z" fill="#0f4254" opacity=".85"/>
+  </g>
+
+  <!-- spikes hazard on ground -->
+  <g fill="#5b3aa6" stroke="#9d7bff" stroke-width="2">
+    <path d="M560 690l18-46 18 46zM600 690l18-38 18 38zM640 690l18-46 18 46z"/>
+  </g>
+
+  <!-- star pickups arc -->
+  <g>
+    <g transform="translate(670 380)"><circle r="34" fill="url(#s1glow)"/><path d="M0-14l4.5 9 10 1.5-7.2 7 1.7 10L0 8.5-9 13.5l1.7-10-7.2-7 10-1.5z" fill="#ffe98a"/></g>
+    <g transform="translate(840 190)"><circle r="34" fill="url(#s1glow)"/><path d="M0-14l4.5 9 10 1.5-7.2 7 1.7 10L0 8.5-9 13.5l1.7-10-7.2-7 10-1.5z" fill="#ffe98a"/></g>
+    <g transform="translate(940 190) scale(.85)"><circle r="34" fill="url(#s1glow)"/><path d="M0-14l4.5 9 10 1.5-7.2 7 1.7 10L0 8.5-9 13.5l1.7-10-7.2-7 10-1.5z" fill="#ffe98a"/></g>
+    <g transform="translate(1040 430) scale(.8)"><circle r="34" fill="url(#s1glow)"/><path d="M0-14l4.5 9 10 1.5-7.2 7 1.7 10L0 8.5-9 13.5l1.7-10-7.2-7 10-1.5z" fill="#ffe98a"/></g>
+    <g transform="translate(260 500) scale(.9)"><circle r="34" fill="url(#s1glow)"/><path d="M0-14l4.5 9 10 1.5-7.2 7 1.7 10L0 8.5-9 13.5l1.7-10-7.2-7 10-1.5z" fill="#ffe98a"/></g>
+  </g>
+
+  <!-- player mid jump from platform 2, trail -->
+  <g transform="translate(660 330)">
+    <path d="M-70 60c-44 22-90 80-128 130" fill="none" stroke="#7dffd8" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26" opacity=".8"/>
+    <ellipse cx="8" cy="74" rx="42" ry="8" fill="#06040f" opacity=".4"/>
+    <ellipse cx="2" cy="26" rx="40" ry="36" fill="#f4f0ff"/>
+    <ellipse cx="2" cy="36" rx="27" ry="20" fill="#dcd4f7"/>
+    <path d="M-26 8l-9-32 26 17zM34 6l12-30-29 16z" fill="#f4f0ff"/>
+    <path d="M-24 3l-4-16 12 9zM32 1l6-15-14 9z" fill="#ff9ed2"/>
+    <circle cx="-10" cy="24" r="6" fill="#231942"/>
+    <circle cx="19" cy="24" r="6" fill="#231942"/>
+    <circle cx="-8" cy="22" r="2" fill="#fff"/>
+    <circle cx="21" cy="22" r="2" fill="#fff"/>
+    <path d="M4 32l-4.5 3.5h9z" fill="#ff8fc7"/>
+    <path d="M4 40c-3.5 4.5-8 4.5-11 1M4 40c3.5 4.5 8 4.5 11 1" fill="none" stroke="#231942" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M-32 50c20 9 52 11 74 2l3 11c-24 10-58 8-80-3z" fill="#ffcf4d"/>
+    <path d="M42 56c16 5 28 18 28 34l-12 3c-2-12-9-20-20-24z" fill="#ffb02e"/>
+    <ellipse cx="-24" cy="60" rx="11" ry="7.5" fill="#f4f0ff" transform="rotate(-28 -24 60)"/>
+    <ellipse cx="32" cy="60" rx="11" ry="7.5" fill="#f4f0ff" transform="rotate(24 32 60)"/>
+    <ellipse cx="-8" cy="68" rx="11" ry="7.5" fill="#3a2a7a"/>
+    <ellipse cx="20" cy="70" rx="11" ry="7.5" fill="#3a2a7a"/>
+  </g>
+
+  <!-- HUD -->
+  <g font-family="Arial, 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="420" height="110" fill="url(#s1hud)"/>
+    <!-- hearts -->
+    <g transform="translate(40 40)" fill="#ff5f8f">
+      <path d="M0 8C-10-2-22 4-22 14c0 12 22 24 22 24s22-12 22-24C22 4 10-2 0 8z"/>
+      <g transform="translate(54 0)"><path d="M0 8C-10-2-22 4-22 14c0 12 22 24 22 24s22-12 22-24C22 4 10-2 0 8z"/></g>
+      <g transform="translate(108 0)"><path d="M0 8C-10-2-22 4-22 14c0 12 22 24 22 24s22-12 22-24C22 4 10-2 0 8z" opacity=".25"/></g>
+    </g>
+    <!-- stars counter -->
+    <g transform="translate(50 100)">
+      <path d="M0-14l4.5 9 10 1.5-7.2 7 1.7 10L0 8.5-9 13.5l1.7-10-7.2-7 10-1.5z" fill="#ffe98a"/>
+      <text x="24" y="8" font-size="26" font-weight="700" fill="#ffffff">× 128</text>
+    </g>
+    <!-- stage -->
+    <g transform="translate(1000 46)">
+      <rect x="0" y="0" width="236" height="44" rx="4" fill="#05030f" opacity=".6"/>
+      <text x="118" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff" letter-spacing="2">1-2 · 月桂平原</text>
+    </g>
+    <!-- progress bar -->
+    <g transform="translate(660 36)">
+      <rect width="280" height="12" rx="6" fill="#05030f" opacity=".6"/>
+      <rect width="186" height="12" rx="6" fill="#7dffd8"/>
+      <circle cx="186" cy="6" r="9" fill="#ffffff"/>
+    </g>
+    <text x="640" y="86" font-size="14" fill="#c6d4df">终点 1120m</text>
+  </g>
+
+  <!-- vignette -->
+  <rect width="1280" height="720" fill="none" stroke="#05030f" stroke-width="60" opacity=".28"/>
+</svg>

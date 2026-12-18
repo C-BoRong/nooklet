@@ -1,0 +1,133 @@
+{
+  "slug": "stardust-hop",
+  "title": "星尘跳跃",
+  "subtitle": "月桂平原上的像素平台跳跃 · 占位演示游戏",
+  "summary": "扮演一只会跳的小星猫，在漂浮的月桂平原上收集星尘、点亮星图。这是一份占位演示游戏条目：所有图片均为原创占位 SVG，下载链接为示例外链，换成你的游戏时直接替换即可。",
+  "platform": "Windows / 网页",
+  "tags": ["平台跳跃", "像素风", "休闲", "单人"],
+  "version": "v0.1.0",
+  "releaseDate": "2026-12-01",
+  "developer": "NOOKLET Studio（占位）",
+  "size": "48 MB",
+  "format": "ZIP",
+  "accent": "#7dffd8",
+  "cover": "/images/games/stardust-hop/cover.svg",
+  "hero": "/images/games/stardust-hop/hero.svg",
+  "gallery": [
+    {
+      "src": "/images/games/stardust-hop/01.svg",
+      "caption": "1-2 月桂平原：踩着浮空平台收集星尘",
+      "alt": "星尘跳跃实机画面：小星猫在月桂平原的浮空平台间跳跃"
+    },
+    {
+      "src": "/images/games/stardust-hop/02.svg",
+      "caption": "2-1 水晶回廊：发光水晶与会消失的平台",
+      "alt": "星尘跳跃实机画面：水晶回廊中的发光水晶与浮空平台"
+    },
+    {
+      "src": "/images/games/stardust-hop/03.svg",
+      "caption": "星图界面：选择下一个要挑战的世界",
+      "alt": "星尘跳跃星图界面：三个世界的关卡卡片"
+    }
+  ],
+  "content": [
+    {
+      "type": "heading",
+      "text": "关于这款游戏"
+    },
+    {
+      "type": "paragraph",
+      "text": "《星尘跳跃》是一款轻量的像素平台跳跃小游戏。你扮演一只披着黄围巾的小星猫，从**月桂平原**出发，踩着会上下浮动的平台一路向上，收集散落各处的星尘，最终点亮通往下一世界的星图节点。"
+    },
+    {
+      "type": "image",
+      "src": "/images/games/stardust-hop/01.svg",
+      "caption": "实机画面：连续踩中平台不掉落会提高星尘倍率",
+      "alt": "实机画面：小星猫在浮空平台上方跃起，画面角落有生命值与星尘计数"
+    },
+    {
+      "type": "heading",
+      "text": "玩法特色"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**三个世界 15 个关卡**：月桂平原、水晶回廊与极光之巅，每个世界都有独立的天色与机关。",
+        "**踩点连跳**：在平台边缘起跳会获得更高的跳跃力，连续踩点可提高星尘倍率。",
+        "**星图解锁**：用收集到的星尘点亮星图节点，解锁隐藏关卡与角色涂装。",
+        "**短局体验**：单个关卡约 1–2 分钟，适合课间或下班后随手玩一局。"
+      ]
+    },
+    {
+      "type": "gallery",
+      "columns": 2,
+      "caption": "水晶回廊与星图界面",
+      "images": [
+        {
+          "src": "/images/games/stardust-hop/02.svg",
+          "caption": "水晶回廊的浮空平台",
+          "alt": "水晶回廊关卡：发光水晶和蓝色悬浮平台"
+        },
+        {
+          "src": "/images/games/stardust-hop/03.svg",
+          "caption": "星图：选择下一个世界",
+          "alt": "星图界面：月桂平原、水晶回廊与极光之巅三张卡片"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "先跳过眼前的这块平台，再去想下一颗星星。",
+      "cite": "NOOKLET Studio · 占位设计笔记"
+    },
+    {
+      "type": "heading",
+      "text": "如何替换成你的游戏",
+      "level": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "这份条目同时是发布模板：把本文件复制为 `src/content/games/<slug>.json`，替换 `title`、`cover`、`gallery`、`downloads` 等字段即可。图片放在 `public/images/games/<slug>/`；也可以从站点的「关于 → 游戏编辑器」用表单生成 JSON。下载按钮打开的是你在 `downloads[].url` 里预设的网址，当前为 `https://example.com/...` 占位外链。"
+    }
+  ],
+  "downloads": [
+    {
+      "label": "下载 Windows 版 v0.1.0",
+      "url": "https://example.com/nooklet/stardust-hop/stardust-hop-win-v0.1.0.zip",
+      "platform": "Windows 10 / 11 (64 位)",
+      "version": "v0.1.0",
+      "size": "48 MB",
+      "format": "ZIP",
+      "note": "预设外链占位，点击后在新标签页打开；替换成你的网盘 / Release / itch.io 地址即可。",
+      "recommended": true
+    },
+    {
+      "label": "在线试玩版",
+      "url": "https://example.com/nooklet/stardust-hop/play",
+      "platform": "网页浏览器",
+      "version": "v0.1.0",
+      "size": "无需下载",
+      "format": "网页",
+      "note": "预设外链占位：如果游戏托管在其他平台，把地址填在这里。"
+    },
+    {
+      "label": "原声采样与设定集",
+      "url": "https://example.com/nooklet/stardust-hop/artbook.zip",
+      "platform": "通用",
+      "version": "v0.1.0",
+      "size": "12 MB",
+      "format": "ZIP",
+      "note": "附加内容示例：可以放设定集、攻略或壁纸包。"
+    }
+  ],
+  "links": [
+    {
+      "label": "示例官网（占位）",
+      "url": "https://example.com/nooklet/stardust-hop"
+    },
+    {
+      "label": "示例开发日志（占位）",
+      "url": "https://example.com/nooklet/stardust-hop/devlog"
+    }
+  ]
+}

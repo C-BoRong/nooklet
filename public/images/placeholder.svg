@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430">
+  <rect width="920" height="430" fill="#f1eeee"/>
+  <rect x="12" y="12" width="896" height="406" fill="none" stroke="#201d1d" stroke-opacity=".18" stroke-width="2"/>
+  <g font-family="Consolas, 'Courier New', monospace" text-anchor="middle" fill="#646262">
+    <text x="460" y="206" font-size="28" font-weight="700" fill="#201d1d">[ ! ] 图片未找到</text>
+    <text x="460" y="250" font-size="18">请检查 JSON 中的图片路径</text>
+  </g>
+</svg>

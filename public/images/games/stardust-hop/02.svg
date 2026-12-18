@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="s2bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#031520"/>
+      <stop offset=".5" stop-color="#0a2d47"/>
+      <stop offset="1" stop-color="#12234f"/>
+    </linearGradient>
+    <radialGradient id="s2cave" cx=".5" cy=".4" r=".6">
+      <stop offset="0" stop-color="#35d6d0" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#35d6d0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s2rock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b4a63"/>
+      <stop offset="1" stop-color="#081a2c"/>
+    </linearGradient>
+    <linearGradient id="s2plat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9bfcff"/>
+      <stop offset=".25" stop-color="#3a9fd6"/>
+      <stop offset="1" stop-color="#173f74"/>
+    </linearGradient>
+    <linearGradient id="s2crystal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#8df7ff"/>
+      <stop offset="1" stop-color="#4b55e0"/>
+    </linearGradient>
+    <linearGradient id="s2crystal2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe2ff"/>
+      <stop offset=".4" stop-color="#ff8fe0"/>
+      <stop offset="1" stop-color="#8a3cd6"/>
+    </linearGradient>
+    <radialGradient id="s2glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8df7ff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#8df7ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#s2bg)"/>
+  <rect width="1280" height="720" fill="url(#s2cave)"/>
+
+  <!-- distant crystal light shafts -->
+  <g opacity=".16" fill="#8df7ff">
+    <path d="M260 0h90l120 520H230z"/>
+    <path d="M760 0h70l150 520H830z"/>
+    <path d="M1060 0h50l80 500h-160z"/>
+  </g>
+
+  <!-- background stalactites -->
+  <g fill="#0a2438">
+    <path d="M0 0h1280v70l-60-20-36 86-34-76-50 34-44-58-40 96-52-104-46 62-62-40-56 112-44-88-52 30-44-64-62 98-48-88-54 48-56-68-46 96-50-58-52 26-58-68-44 74-38-44z"/>
+  </g>
+  <!-- foreground stalactites from top -->
+  <g fill="url(#s2rock)">
+    <path d="M0 0h310l-34 92-40-48-30 110-44-92-34 42-28-64-32 52-36-92z"/>
+    <path d="M900 0h380v60l-48-22-46 124-44-98-38 54-40-76-44 42-38-54-30 58-34-88z"/>
+  </g>
+
+  <!-- back rock walls -->
+  <path d="M0 500c120-60 200-30 320-80 100-40 220 20 340-20 140-46 260 30 380 4 100-22 160-60 240-80v396H0z" fill="#07182a" opacity=".9"/>
+
+  <!-- glowing crystal clusters (background) -->
+  <g>
+    <g transform="translate(180 520)">
+      <ellipse cx="0" cy="-40" rx="150" ry="110" fill="url(#s2glow)"/>
+      <path d="M-50 40l-8-96 30-48 22 54-8 90z" fill="url(#s2crystal2)"/>
+      <path d="M-8 40l-4-140 28-62 26 70-10 132z" fill="url(#s2crystal)"/>
+      <path d="M48 40l8-80 26-36 12 52-14 64z" fill="url(#s2crystal2)"/>
+    </g>
+    <g transform="translate(1060 480)">
+      <ellipse cx="0" cy="-50" rx="170" ry="120" fill="url(#s2glow)"/>
+      <path d="M-64 50l-8-86 32-42 22 52-10 76z" fill="url(#s2crystal)"/>
+      <path d="M-14 50l-6-132 30-58 26 66-10 124z" fill="url(#s2crystal2)"/>
+      <path d="M46 50l10-70 26-32 12 46-16 56z" fill="url(#s2crystal)"/>
+    </g>
+  </g>
+
+  <!-- ceiling crystals -->
+  <g transform="translate(600 70)">
+    <ellipse cx="0" cy="60" rx="150" ry="90" fill="url(#s2glow)"/>
+    <path d="M-46 0l-8 76 34 42 26-46-12-72z" fill="url(#s2crystal)"/>
+    <path d="M0 0l-4 108 28 48 28-52-12-104z" fill="url(#s2crystal2)"/>
+    <path d="M50 0l10 62 26 30 14-42-18-50z" fill="url(#s2crystal)"/>
+  </g>
+  <g transform="translate(880 40)">
+    <ellipse cx="0" cy="40" rx="90" ry="60" fill="url(#s2glow)"/>
+    <path d="M-20 0l-6 58 22 30 20-32-8-56z" fill="url(#s2crystal)"/>
+  </g>
+
+  <!-- water -->
+  <rect x="0" y="642" width="1280" height="78" fill="#082c47" opacity=".85"/>
+  <path d="M0 654c80-10 140 10 220 0s140-10 220 0 140 10 220 0 140-10 220 0 140 10 220 0 100-6 180 0" fill="none" stroke="#5ee6ff" stroke-width="3" opacity=".45"/>
+  <path d="M0 676c90-8 150 8 240 0s150-8 240 0 150 8 240 0 150-8 240 0 150 8 240 0 80-4 80-4" fill="none" stroke="#5ee6ff" stroke-width="2" opacity=".25"/>
+
+  <!-- platforms -->
+  <g transform="translate(60 470)">
+    <rect width="240" height="26" rx="3" fill="url(#s2plat)"/>
+    <path d="M26 26l28 32 18-32zM150 26l22 26 14-26z" fill="#173f74" opacity=".9"/>
+    <rect x="16" y="-12" width="206" height="12" rx="3" fill="#d6feff" opacity=".32"/>
+  </g>
+  <g transform="translate(420 350)">
+    <rect width="210" height="26" rx="3" fill="url(#s2plat)"/>
+    <path d="M24 26l26 30 16-30zM128 26l22 24 14-24z" fill="#173f74" opacity=".9"/>
+    <rect x="14" y="-12" width="180" height="12" rx="3" fill="#d6feff" opacity=".32"/>
+  </g>
+  <g transform="translate(760 470) rotate(-4)">
+    <rect width="220" height="26" rx="3" fill="url(#s2plat)"/>
+    <path d="M26 26l26 30 18-30zM140 26l22 24 14-24z" fill="#173f74" opacity=".9"/>
+  </g>
+  <g transform="translate(900 600)">
+    <rect width="300" height="26" rx="3" fill="url(#s2plat)"/>
+    <path d="M30 26l34 38 22-38zM200 26l26 30 18-30z" fill="#173f74" opacity=".9"/>
+  </g>
+  <g transform="translate(330 560)">
+    <rect width="190" height="24" rx="3" fill="url(#s2plat)"/>
+    <path d="M24 24l26 28 16-28z" fill="#173f74" opacity=".9"/>
+  </g>
+
+  <!-- star pickups -->
+  <g transform="translate(560 300)"><circle r="30" fill="#ffd45a" opacity=".3"/><path d="M0-14l4.5 9 10 1.5-7.2 7 1.7 10L0 8.5-9 13.5l1.7-10-7.2-7 10-1.5z" fill="#ffe98a"/></g>
+  <g transform="translate(700 400) scale(.85)"><circle r="30" fill="#ffd45a" opacity=".3"/><path d="M0-14l4.5 9 10 1.5-7.2 7 1.7 10L0 8.5-9 13.5l1.7-10-7.2-7 10-1.5z" fill="#ffe98a"/></g>
+
+  <!-- player sliding / running on third platform -->
+  <g transform="translate(840 420)">
+    <path d="M-70 46c-46 4-84 0-120-12" fill="none" stroke="#7dffd8" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="8" cy="52" rx="44" ry="7" fill="#020b14" opacity=".45"/>
+    <ellipse cx="2" cy="12" rx="40" ry="34" fill="#f4f0ff"/>
+    <ellipse cx="2" cy="22" rx="27" ry="19" fill="#dcd4f7"/>
+    <path d="M-26 -4l-9-32 26 17zM34 -6l12-30-29 16z" fill="#f4f0ff"/>
+    <path d="M-24 -9l-4-16 12 9zM32 -11l6-15-14 9z" fill="#ff9ed2"/>
+    <circle cx="-10" cy="10" r="6" fill="#231942"/>
+    <circle cx="19" cy="10" r="6" fill="#231942"/>
+    <circle cx="-8" cy="8" r="2" fill="#fff"/>
+    <circle cx="21" cy="8" r="2" fill="#fff"/>
+    <path d="M4 18l-4.5 3.5h9z" fill="#ff8fc7"/>
+    <path d="M4 26c-3.5 4.5-8 4.5-11 1M4 26c3.5 4.5 8 4.5 11 1" fill="none" stroke="#231942" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M-32 36c20 9 52 11 74 2l3 11c-24 10-58 8-80-3z" fill="#ffcf4d"/>
+    <path d="M42 42c18 2 34-6 46-26l10 7c-12 26-34 38-56 32z" fill="#ffb02e"/>
+    <ellipse cx="-28" cy="46" rx="13" ry="8" fill="#3a2a7a" transform="rotate(-24 -28 46)"/>
+    <ellipse cx="24" cy="48" rx="13" ry="8" fill="#3a2a7a" transform="rotate(20 24 48)"/>
+    <ellipse cx="2" cy="28" rx="9" ry="6" fill="#f4f0ff"/>
+  </g>
+
+  <!-- HUD -->
+  <g font-family="Arial, 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="500" height="120" fill="#020b14" opacity=".55"/>
+    <g transform="translate(42 44)" fill="#ff5f8f">
+      <path d="M0 8C-10-2-22 4-22 14c0 12 22 24 22 24s22-12 22-24C22 4 10-2 0 8z"/>
+      <g transform="translate(54 0)"><path d="M0 8C-10-2-22 4-22 14c0 12 22 24 22 24s22-12 22-24C22 4 10-2 0 8z"/></g>
+      <g transform="translate(108 0)"><path d="M0 8C-10-2-22 4-22 14c0 12 22 24 22 24s22-12 22-24C22 4 10-2 0 8z"/></g>
+    </g>
+    <g transform="translate(50 104)">
+      <path d="M0-14l4.5 9 10 1.5-7.2 7 1.7 10L0 8.5-9 13.5l1.7-10-7.2-7 10-1.5z" fill="#ffe98a"/>
+      <text x="24" y="8" font-size="26" font-weight="700" fill="#ffffff">× 214</text>
+    </g>
+    <g transform="translate(960 40)">
+      <rect width="276" height="44" rx="4" fill="#020b14" opacity=".6"/>
+      <text x="138" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff" letter-spacing="2">2-1 · 水晶回廊</text>
+    </g>
+    <g transform="translate(660 80)">
+      <rect width="280" height="12" rx="6" fill="#020b14" opacity=".6"/>
+      <rect width="214" height="12" rx="6" fill="#8df7ff"/>
+      <circle cx="214" cy="6" r="9" fill="#ffffff"/>
+    </g>
+  </g>
+
+  <rect width="1280" height="720" fill="none" stroke="#020b14" stroke-width="60" opacity=".3"/>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "name": "NOOKLET",
+  "nameCn": "小游戏窝",
+  "tagline": "装满小游戏的小窝",
+  "description": "NOOKLET · 小游戏窝是一个由 JSON 驱动的小游戏展示站。每一款游戏就是一份 JSON 文件：封面、截图、图文介绍、B站视频与下载链接都写在里面；主页展示哪些游戏、按什么顺序排，则交给 homepage.json 决定。",
+  "repoUrl": "https://github.com/C-BoRong/nooklet",
+  "author": "NOOKLET"
+}
