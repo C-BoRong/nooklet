@@ -85,12 +85,19 @@ const editorFlow = '#/editor --> copy / download JSON --> src/content/ --> git p
             <span class="prompt-sign" aria-hidden="true">$</span> nooklet edit game.json &nbsp;·&nbsp;
             <span class="prompt-sign" aria-hidden="true">$</span> nooklet edit homepage.json
           </p>
+          <p class="editor-entry__desc">
+            不知道怎么改内容？<a :href="guideUrl" target="_blank" rel="noopener noreferrer">内容修改指南（public/guide.html）</a>
+            里有改站点信息、添加游戏、更换图片、编排主页与发布上线的完整步骤。
+          </p>
         </div>
         <div class="editor-entry__actions">
           <RouterLink to="/editor" class="btn btn-primary btn-lg">&gt; 打开游戏编辑器 →</RouterLink>
           <RouterLink :to="{ path: '/editor', query: { mode: 'homepage' } }" class="btn btn-secondary btn-lg">
             主页编排器
           </RouterLink>
+          <a :href="guideUrl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+            内容修改指南
+          </a>
         </div>
       </div>
     </section>

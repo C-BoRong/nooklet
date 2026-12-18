@@ -5220,3 +5220,16 @@ body {
     transition: none;
   }
 }
+
+/* 关于页「游戏编辑器 / 主页编排器 / 内容修改指南」按钮组：窄屏占满整行并自动换行 */
+@media (max-width: 768px) {
+  .editor-entry__actions {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+  .editor-entry__actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
