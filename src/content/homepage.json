@@ -1,18 +1,21 @@
 {
   "featured": [
-    "atri"
+    "atri",
+    "manosaba"
   ],
   "tabs": [
     {
       "label": "编辑推荐",
       "games": [
-        "atri"
+        "atri",
+        "manosaba"
       ]
     },
     {
       "label": "新游上架",
       "games": [
-        "atri"
+        "atri",
+        "manosaba"
       ]
     }
   ]
