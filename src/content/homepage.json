@@ -1,7 +1,19 @@
 {
-  "featured": ["stardust-hop"],
+  "featured": [
+    "atri"
+  ],
   "tabs": [
-    { "label": "编辑推荐", "games": ["stardust-hop"] },
-    { "label": "新游上架", "games": ["stardust-hop"] }
+    {
+      "label": "编辑推荐",
+      "games": [
+        "atri"
+      ]
+    },
+    {
+      "label": "新游上架",
+      "games": [
+        "atri"
+      ]
+    }
   ]
 }
