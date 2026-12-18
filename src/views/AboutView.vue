@@ -4,6 +4,7 @@ import AsciiHeading from '@/components/AsciiHeading.vue'
 import { allGames, resolvedHomepage, site } from '@/lib/content'
 
 const issuesUrl = computed(() => (site.repoUrl ? `${site.repoUrl.replace(/\/+$/, '')}/issues` : ''))
+const guideUrl = `${import.meta.env.BASE_URL}guide.html`
 
 const pipeline = [
   'src/content/games/*.json ----+',
@@ -142,6 +143,10 @@ const editorFlow = '#/editor --> copy / download JSON --> src/content/ --> git p
         </a>
         <a v-if="issuesUrl" :href="issuesUrl" target="_blank" rel="noopener noreferrer">
           <span><span class="link-list__mark" aria-hidden="true">&gt;</span> 问题反馈</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a :href="guideUrl" target="_blank" rel="noopener noreferrer">
+          <span><span class="link-list__mark" aria-hidden="true">&gt;</span> 内容修改指南（HTML）</span>
           <span aria-hidden="true">↗</span>
         </a>
       </div>

@@ -63,6 +63,8 @@ npm run preview    # 预览构建产物 http://127.0.0.1:4173
 
 详细字段说明见 [`docs/添加游戏.md`](docs/添加游戏.md)，完整需求见 [`docs/需求确认.md`](docs/需求确认.md)，opencode.ai 设计规范存档见 [`docs/DESIGN-opencode.md`](docs/DESIGN-opencode.md)。
 
+> 图文版教程：[`public/guide.html`](public/guide.html)（部署后在线访问 `https://c-borong.github.io/nooklet/guide.html`，也可直接双击本地文件打开），从改站点信息、加游戏、换图片、排主页到发布上线都有一步步说明。
+
 ---
 
 ## 目录结构
@@ -84,6 +86,7 @@ nooklet/
 ├─ public/
 │  ├─ images/games/stardust-hop/    # 占位游戏的原创 SVG（cover / hero / 01–03）
 │  ├─ images/placeholder.svg        # 图片加载失败占位图（奶油底墨字）
+│  ├─ guide.html                    # 内容修改指南（独立 HTML，自带样式与复制按钮）
 │  ├─ favicon.svg
 │  └─ .nojekyll
 ├─ docs/

@@ -1,0 +1,1728 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfcfc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141212" />
+    <title>内容修改指南 · NOOKLET 小游戏窝</title>
+    <style>
+      :root {
+        --ink: #201d1d;
+        --body: #363333;
+        --mute: #5f5c5c;
+        --stone: #757272;
+        --canvas: #fdfcfc;
+        --soft: #f8f7f7;
+        --card: #f1eeee;
+        --code-bg: #f5f3f3;
+        --hairline: rgba(15, 0, 0, 0.12);
+        --hairline-strong: #646262;
+        --warn: #b25e00;
+        --warn-bg: rgba(255, 159, 10, 0.09);
+        --ok: #1d7a3a;
+        --font: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+          "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Microsoft YaHei", "PingFang SC", monospace;
+        --radius: 4px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #f3f0f0;
+          --body: #d6d2d2;
+          --mute: #a6a2a2;
+          --stone: #8f8b8b;
+          --canvas: #141212;
+          --soft: #1c1a1a;
+          --card: #262323;
+          --code-bg: #1e1b1b;
+          --hairline: rgba(253, 252, 252, 0.14);
+          --hairline-strong: #7c7878;
+          --warn: #ffb454;
+          --warn-bg: rgba(255, 180, 84, 0.1);
+          --ok: #6fdc8c;
+        }
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 84px;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--body);
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--ink);
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      ::selection {
+        background: var(--ink);
+        color: var(--canvas);
+      }
+      .container {
+        width: 100%;
+        max-width: 1148px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ---------- 顶栏 ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: color-mix(in srgb, var(--canvas) 92%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--hairline);
+      }
+      .topbar__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 60px;
+      }
+      .topbar__brand {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 8px;
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 16px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .topbar__brand small {
+        color: var(--mute);
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .topbar__nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 14px;
+      }
+      .topbar__nav a {
+        color: var(--body);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .topbar__nav a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+
+      /* ---------- 布局 ---------- */
+      .layout {
+        display: grid;
+        grid-template-columns: 212px minmax(0, 1fr);
+        gap: 56px;
+        padding-top: 48px;
+        padding-bottom: 96px;
+      }
+      .toc {
+        position: sticky;
+        top: 84px;
+        align-self: start;
+        max-height: calc(100vh - 108px);
+        overflow: auto;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .toc__title {
+        margin: 0 0 10px;
+        color: var(--mute);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+      }
+      .toc ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-left: 1px solid var(--hairline);
+      }
+      .toc a {
+        display: block;
+        padding: 6px 0 6px 14px;
+        margin-left: -1px;
+        border-left: 2px solid transparent;
+        color: var(--mute);
+        text-decoration: none;
+      }
+      .toc a:hover {
+        color: var(--ink);
+      }
+      .toc a.is-active {
+        color: var(--ink);
+        font-weight: 700;
+        border-left-color: var(--ink);
+      }
+      .toc a span {
+        display: inline-block;
+        width: 24px;
+        color: var(--stone);
+        font-weight: 400;
+      }
+
+      .doc {
+        min-width: 0;
+        max-width: 820px;
+      }
+
+      /* ---------- 文档排版 ---------- */
+      .hero {
+        padding-bottom: 12px;
+      }
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--mute);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .prompt {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      h1 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.4px;
+      }
+      .lead {
+        margin: 16px 0 0;
+        color: var(--body);
+        font-size: 17px;
+        line-height: 1.8;
+      }
+      section.doc-section {
+        margin-top: 56px;
+        padding-top: 8px;
+      }
+      h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin: 0;
+        color: var(--ink);
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+      h2 .marker {
+        flex: none;
+        color: var(--mute);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      h2 + p,
+      h2 + .table-wrap,
+      h2 + .codeblock,
+      h2 + .callout,
+      h2 + .route-grid {
+        margin-top: 14px;
+      }
+      h3 {
+        margin: 32px 0 0;
+        color: var(--ink);
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      h3 + p {
+        margin-top: 6px;
+      }
+      p {
+        margin: 12px 0 0;
+      }
+      .doc ul,
+      .doc ol {
+        margin: 12px 0 0;
+        padding-left: 1.4em;
+      }
+      .doc li {
+        margin-top: 6px;
+      }
+      .doc li::marker {
+        color: var(--mute);
+      }
+      strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      code {
+        padding: 1px 6px;
+        border-radius: var(--radius);
+        background: var(--code-bg);
+        color: var(--ink);
+        font-family: var(--font);
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+      }
+      .muted {
+        color: var(--mute);
+        font-size: 14px;
+      }
+
+      /* 代码块 + 复制按钮 */
+      .codeblock {
+        position: relative;
+        margin-top: 14px;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+        background: var(--code-bg);
+      }
+      .codeblock pre {
+        margin: 0;
+        padding: 16px 18px;
+        overflow-x: auto;
+        color: var(--ink);
+        font-family: var(--font);
+        font-size: 13.5px;
+        line-height: 1.75;
+        tab-size: 2;
+      }
+      .codeblock pre code {
+        padding: 0;
+        background: none;
+        font-size: inherit;
+        overflow-wrap: normal;
+        white-space: pre;
+      }
+      .codeblock__title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 8px 14px;
+        border-bottom: 1px solid var(--hairline);
+        color: var(--mute);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .codeblock__title code {
+        background: none;
+        padding: 0;
+        color: var(--ink);
+      }
+      .copy-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        padding: 4px 10px;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+        background: var(--canvas);
+        color: var(--mute);
+        font-family: var(--font);
+        font-size: 12px;
+        line-height: 1.6;
+        cursor: pointer;
+      }
+      .codeblock__title + pre + .copy-btn,
+      .codeblock:has(.codeblock__title) .copy-btn {
+        top: 44px;
+      }
+      .copy-btn:hover {
+        border-color: var(--hairline-strong);
+        color: var(--ink);
+      }
+      .copy-btn.is-done {
+        color: var(--ok);
+        border-color: var(--ok);
+      }
+
+      /* 表格 */
+      .table-wrap {
+        margin-top: 14px;
+        overflow-x: auto;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+        background: var(--soft);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      th,
+      td {
+        padding: 10px 14px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--hairline);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      th {
+        color: var(--ink);
+        font-weight: 700;
+        white-space: nowrap;
+        background: var(--card);
+      }
+      td:first-child {
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      td code {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      td:first-child code {
+        white-space: nowrap;
+        overflow-wrap: normal;
+      }
+      .pill {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: var(--radius);
+        background: var(--ink);
+        color: var(--canvas);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.6;
+        white-space: nowrap;
+      }
+      .pill--opt {
+        background: var(--card);
+        color: var(--mute);
+        border: 1px solid var(--hairline);
+      }
+
+      /* 提示框 */
+      .callout {
+        margin-top: 16px;
+        padding: 12px 16px;
+        border-left: 2px solid var(--ink);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        background: var(--soft);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .callout strong:first-child {
+        margin-right: 4px;
+      }
+      .callout--warn {
+        border-left-color: var(--warn);
+        background: var(--warn-bg);
+      }
+      .callout--warn strong:first-child {
+        color: var(--warn);
+      }
+
+      /* 三条路线卡片 */
+      .route-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .route {
+        padding: 14px 16px;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+        background: var(--soft);
+      }
+      .route__tag {
+        margin: 0;
+        color: var(--mute);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .route__name {
+        margin: 2px 0 0;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      .route__desc {
+        margin: 6px 0 0;
+        font-size: 14px;
+        line-height: 1.75;
+      }
+      .route__desc + .route__desc {
+        margin-top: 4px;
+      }
+
+      /* 步骤 */
+      ol.steps {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+      ol.steps > li {
+        position: relative;
+        margin: 0;
+        padding: 10px 0 10px 44px;
+        border-top: 1px solid var(--hairline);
+        counter-increment: step;
+      }
+      ol.steps > li:last-child {
+        border-bottom: 1px solid var(--hairline);
+      }
+      ol.steps > li::before {
+        content: counter(step, decimal-leading-zero);
+        position: absolute;
+        left: 0;
+        top: 11px;
+        color: var(--mute);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      /* 问答 */
+      details.faq {
+        margin-top: 10px;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+        background: var(--soft);
+      }
+      details.faq summary {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding: 12px 16px;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.6;
+        cursor: pointer;
+        list-style: none;
+      }
+      details.faq summary::-webkit-details-marker {
+        display: none;
+      }
+      details.faq summary::before {
+        content: "[+]";
+        flex: none;
+        color: var(--mute);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      details.faq[open] summary::before {
+        content: "[-]";
+      }
+      details.faq .faq__body {
+        padding: 0 16px 14px 46px;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      details.faq .faq__body p:first-child {
+        margin-top: 0;
+      }
+
+      /* 检查清单 */
+      .checklist {
+        margin-top: 14px;
+        padding: 4px 16px;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+        background: var(--soft);
+      }
+      .checklist label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 9px 0;
+        border-top: 1px solid var(--hairline);
+        font-size: 15px;
+        line-height: 1.7;
+        cursor: pointer;
+      }
+      .checklist label:first-child {
+        border-top: 0;
+      }
+      .checklist input {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        margin: 5px 0 0;
+        accent-color: var(--ink);
+      }
+      .checklist input:checked + span {
+        color: var(--mute);
+        text-decoration: line-through;
+      }
+
+      /* 底部 */
+      .doc-footer {
+        margin-top: 64px;
+        padding-top: 20px;
+        border-top: 1px solid var(--hairline);
+        color: var(--mute);
+        font-size: 14px;
+      }
+      .doc-footer p {
+        margin: 6px 0 0;
+      }
+      .doc-footer a {
+        color: var(--body);
+      }
+
+      /* 移动端目录 */
+      .toc-mobile {
+        display: none;
+        margin-bottom: 8px;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+        background: var(--soft);
+      }
+      .toc-mobile summary {
+        padding: 10px 14px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        list-style: none;
+      }
+      .toc-mobile summary::-webkit-details-marker {
+        display: none;
+      }
+      .toc-mobile summary::before {
+        content: "[+] ";
+        color: var(--mute);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .toc-mobile[open] summary::before {
+        content: "[-] ";
+      }
+      .toc-mobile[open] summary {
+        border-bottom: 1px solid var(--hairline);
+      }
+      .toc-mobile ol {
+        margin: 0;
+        padding: 8px 14px 10px 14px;
+        list-style: none;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .toc-mobile li {
+        margin-top: 6px;
+      }
+      .toc-mobile a {
+        color: var(--body);
+        text-decoration: none;
+      }
+
+      @media (max-width: 960px) {
+        .layout {
+          display: block;
+          padding-top: 28px;
+          padding-bottom: 56px;
+        }
+        .toc {
+          display: none;
+        }
+        .toc-mobile {
+          display: block;
+        }
+        .route-grid {
+          grid-template-columns: 1fr;
+        }
+        .topbar__brand small {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .container {
+          padding: 0 18px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+        h2 {
+          font-size: 21px;
+        }
+        h3 {
+          font-size: 17px;
+        }
+        body {
+          font-size: 15px;
+        }
+        .topbar__nav {
+          gap: 12px;
+          font-size: 13px;
+        }
+        .topbar__nav a[data-optional] {
+          display: none;
+        }
+        .codeblock pre {
+          padding: 14px;
+          font-size: 13px;
+        }
+        details.faq .faq__body {
+          padding-left: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      @media print {
+        .topbar,
+        .toc,
+        .toc-mobile,
+        .copy-btn {
+          display: none !important;
+        }
+        .layout {
+          display: block;
+          padding-top: 0;
+        }
+        .codeblock,
+        .table-wrap,
+        details.faq {
+          break-inside: avoid;
+        }
+        details.faq .faq__body {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="topbar__brand" href="#top">NOOKLET <small>/ 内容修改指南</small></a>
+        <nav class="topbar__nav" aria-label="快捷链接">
+          <a href="https://c-borong.github.io/nooklet/" target="_blank" rel="noopener noreferrer">线上站点 ↗</a>
+          <a href="https://c-borong.github.io/nooklet/#/editor" target="_blank" rel="noopener noreferrer">编辑器 ↗</a>
+          <a href="https://github.com/C-BoRong/nooklet" target="_blank" rel="noopener noreferrer" data-optional>GitHub 仓库 ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container layout" id="top">
+      <!-- 桌面端目录 -->
+      <aside class="toc" aria-label="目录">
+        <p class="toc__title">目录 / CONTENTS</p>
+        <ol>
+          <li><a href="#routes"><span>00</span>先选一条路线</a></li>
+          <li><a href="#files"><span>01</span>内容都在哪</a></li>
+          <li><a href="#site"><span>02</span>改站点信息</a></li>
+          <li><a href="#editor"><span>03</span>用站内编辑器</a></li>
+          <li><a href="#new-game"><span>04</span>添加新游戏</a></li>
+          <li><a href="#images"><span>05</span>图片与路径</a></li>
+          <li><a href="#homepage"><span>06</span>编排主页</a></li>
+          <li><a href="#edit-delete"><span>07</span>修改与删除</a></li>
+          <li><a href="#local"><span>08</span>本地预览与校验</a></li>
+          <li><a href="#publish"><span>09</span>发布上线</a></li>
+          <li><a href="#faq"><span>10</span>常见问题</a></li>
+          <li><a href="#checklist"><span>11</span>发布前检查清单</a></li>
+        </ol>
+      </aside>
+
+      <main class="doc">
+        <!-- 移动端目录 -->
+        <details class="toc-mobile">
+          <summary>目录 / CONTENTS</summary>
+          <ol>
+            <li><a href="#routes">00 先选一条路线</a></li>
+            <li><a href="#files">01 内容都在哪</a></li>
+            <li><a href="#site">02 改站点信息</a></li>
+            <li><a href="#editor">03 用站内编辑器</a></li>
+            <li><a href="#new-game">04 添加新游戏</a></li>
+            <li><a href="#images">05 图片与路径</a></li>
+            <li><a href="#homepage">06 编排主页</a></li>
+            <li><a href="#edit-delete">07 修改与删除</a></li>
+            <li><a href="#local">08 本地预览与校验</a></li>
+            <li><a href="#publish">09 发布上线</a></li>
+            <li><a href="#faq">10 常见问题</a></li>
+            <li><a href="#checklist">11 发布前检查清单</a></li>
+          </ol>
+        </details>
+
+        <div class="hero">
+          <p class="eyebrow"><span class="prompt">$</span> cat guide.md</p>
+          <h1>内容修改指南</h1>
+          <p class="lead">
+            这份说明教你如何更改 NOOKLET 站点上的内容：改文字、换图片、添加游戏、编排主页、发布上线。
+            不需要懂 Vue，只要会改 JSON 文件——或者用站内的编辑器点点点也行。
+          </p>
+          <p class="lead">
+            所有内容都在仓库 <code>C-BoRong/nooklet</code> 的 <code>src/content/</code> 与
+            <code>public/images/</code> 里；改动推送到 <code>main</code> 分支后，GitHub Actions 会自动重新构建并部署。
+          </p>
+        </div>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="routes">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 先选一条路线</h2>
+          <div class="route-grid">
+            <div class="route">
+              <p class="route__tag">ROUTE A · 最简单</p>
+              <p class="route__name">用站内编辑器</p>
+              <p class="route__desc">不用写 JSON。打开 <code>#/editor</code>，填表单，下载生成的文件，再放进仓库。</p>
+              <p class="route__desc"><a href="#editor">跳到第 03 节 →</a></p>
+            </div>
+            <div class="route">
+              <p class="route__tag">ROUTE B · 推荐</p>
+              <p class="route__name">本地改文件</p>
+              <p class="route__desc">复制一份游戏 JSON 照着改，本地 <code>npm run dev</code> 预览，再 <code>git push</code>。</p>
+              <p class="route__desc"><a href="#new-game">跳到第 04 节 →</a></p>
+            </div>
+            <div class="route">
+              <p class="route__tag">ROUTE C · 只改文字</p>
+              <p class="route__name">GitHub 网页直接改</p>
+              <p class="route__desc">打开仓库里的文件，点铅笔图标改完提交，不用装任何东西。</p>
+              <p class="route__desc"><a href="#publish-web">跳到网页修改步骤 →</a></p>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>[!] 一句话记住：</strong>
+            改游戏文字/图片/下载 → <code>src/content/games/&lt;slug&gt;.json</code>；决定主页显示什么 → <code>src/content/homepage.json</code>；改站点名字 → <code>src/content/site.json</code>。
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="files">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 01 · 内容都在哪</h2>
+          <p>站点里你看到的一切都来自下面这几个文件，没有数据库，也没有后台。</p>
+          <div class="codeblock">
+            <p class="codeblock__title"><span class="prompt">$</span> <code>tree src/content public/images -L 3</code></p>
+            <pre><code>nooklet/
+├─ src/content/
+│  ├─ site.json                      ← 站点名称、标语、仓库链接
+│  ├─ homepage.json                  ← 主页编排：精选轮播 featured + 榜单 tabs（只写 slug）
+│  └─ games/
+│     ├─ stardust-hop.json           ← 示例游戏，可以照抄或改写
+│     └─ &lt;slug&gt;.json                 ← 你新增的每一款游戏
+├─ public/
+│  └─ images/games/
+│     ├─ stardust-hop/               ← 示例游戏的封面 / 主视觉 / 截图
+│     └─ &lt;slug&gt;/                     ← 新游戏的图片放这里
+├─ docs/templates/game.template.json ← 空白游戏模板（可选）
+└─ .github/workflows/deploy.yml      ← 推送到 main 后自动校验、构建、部署</code></pre>
+            <button type="button" class="copy-btn" data-copy>复制</button>
+          </div>
+
+          <h3>我想改……应该动哪个文件？</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>我想改</th>
+                  <th>改这里</th>
+                  <th>怎么改</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>站点名、标语、简介、GitHub 链接</td>
+                  <td><code>src/content/site.json</code></td>
+                  <td>直接编辑 JSON，见第 02 节</td>
+                </tr>
+                <tr>
+                  <td>主页显示哪些游戏、顺序、榜单名称</td>
+                  <td><code>src/content/homepage.json</code></td>
+                  <td>只写游戏 slug，见第 06 节</td>
+                </tr>
+                <tr>
+                  <td>某款游戏的标题、介绍、下载链接、视频</td>
+                  <td><code>src/content/games/&lt;slug&gt;.json</code></td>
+                  <td>编辑或新建 JSON，见第 04、07 节</td>
+                </tr>
+                <tr>
+                  <td>封面图、主视觉图、截图</td>
+                  <td><code>public/images/games/&lt;slug&gt;/</code></td>
+                  <td>把图片文件放进去，见第 05 节</td>
+                </tr>
+                <tr>
+                  <td>颜色、字号、间距等外观</td>
+                  <td><code>src/styles/main.css</code></td>
+                  <td>进阶操作，一般用不到</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>[i] 提示：</strong>
+            JSON 文件请保存为 <strong>UTF-8（无 BOM）</strong> 编码；不要用中文全角引号 <code>“ ”</code>，必须是英文半角 <code>" "</code>。
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="site">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 02 · 修改站点信息</h2>
+          <p>站点名称、标语、页脚文案和 GitHub 链接都在 <code>src/content/site.json</code> 里，当前内容如下：</p>
+          <div class="codeblock">
+            <p class="codeblock__title">文件：<code>src/content/site.json</code></p>
+            <pre><code>{
+  "name": "NOOKLET",
+  "nameCn": "小游戏窝",
+  "tagline": "装满小游戏的小窝",
+  "description": "NOOKLET · 小游戏窝是一个由 JSON 驱动的小游戏展示站。每一款游戏就是一份 JSON 文件：封面、截图、图文介绍、B站视频与下载链接都写在里面；主页展示哪些游戏、按什么顺序排，则交给 homepage.json 决定。",
+  "repoUrl": "https://github.com/C-BoRong/nooklet",
+  "author": "NOOKLET"
+}</code></pre>
+            <button type="button" class="copy-btn" data-copy>复制</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段</th>
+                  <th>必填</th>
+                  <th>作用</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>name</code></td>
+                  <td><span class="pill">必填</span></td>
+                  <td>站点英文名，显示在导航栏、页脚、页面标题</td>
+                </tr>
+                <tr>
+                  <td><code>nameCn</code></td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>中文名，接在英文名后面，如「NOOKLET · 小游戏窝」</td>
+                </tr>
+                <tr>
+                  <td><code>tagline</code></td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>一句短标语，显示在页脚与关于页</td>
+                </tr>
+                <tr>
+                  <td><code>description</code></td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>较长的站点介绍，显示在「关于」页第一段</td>
+                </tr>
+                <tr>
+                  <td><code>repoUrl</code></td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>GitHub 仓库地址；填上后导航栏、页脚、关于页出现 GitHub 链接，留空则自动隐藏</td>
+                </tr>
+                <tr>
+                  <td><code>author</code></td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>页脚版权署名，如「© 2026 你的名字」</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>[i] 关于 ASCII 字标：</strong>
+            页面顶部那个块状像素风的 <code>NOOKLET</code> 字标是逐个字母画出来的，字母定义在
+            <code>src/components/AsciiWordmark.vue</code> 的 <code>FONT</code> 里，只支持 <code>N O K L E T</code> 这几个字母；
+            改 <code>site.json</code> 的 <code>name</code> 不会改变这个字标。
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="editor">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 03 · 用站内编辑器（不写 JSON）</h2>
+          <p>
+            站点自带两个可视化工具：<strong>游戏 JSON 编辑器</strong>（填一款游戏的全部信息）和
+            <strong>主页编排器</strong>（排精选轮播和榜单）。打开方式：
+          </p>
+          <ul>
+            <li>线上直接打开：<a href="https://c-borong.github.io/nooklet/#/editor" target="_blank" rel="noopener noreferrer">https://c-borong.github.io/nooklet/#/editor</a></li>
+            <li>或从站点顶部「关于」→「打开游戏编辑器」进入；主页编排器地址是 <code>#/editor?mode=homepage</code>。</li>
+          </ul>
+          <ol class="steps">
+            <li>在左侧表单填写<strong>基础信息</strong>（标题、副标题、简介、平台、标签、版本、日期、大小、格式、强调色）。</li>
+            <li>填写<strong>封面、主视觉、截图</strong>的路径，右侧会实时显示图片预览——图片需要你先上传到仓库的 <code>public/images/games/&lt;slug&gt;/</code> 才能看到。</li>
+            <li>在<strong>图文介绍</strong>里增删区块（小标题、段落、列表、引用、图片、图集、B站视频、代码、分隔线），按需要调整顺序。</li>
+            <li>填写<strong>下载链接</strong>和相关链接，勾选一个作为主推下载（<code>recommended</code>）。</li>
+            <li>看右侧的 JSON 预览与校验提示；没有报错后点<strong>「下载 &lt;slug&gt;.json」</strong>（或复制 JSON）。</li>
+            <li>
+              把下载的文件放到仓库的 <code>src/content/games/</code> 目录；想让游戏上主页，再到<strong>主页编排器</strong>里添加它，
+              下载 <code>homepage.json</code> 覆盖 <code>src/content/homepage.json</code>，最后提交并推送。
+            </li>
+          </ol>
+          <div class="callout callout--warn">
+            <strong>[!] 注意：</strong>
+            编辑器是纯前端页面，<strong>不会</strong>自动把内容保存到网站或仓库。关掉页面之前一定要下载或复制你生成的文件，再按第 09 节提交。
+          </div>
+          <p class="muted">
+            小技巧：编辑器里可以「导入 JSON 文件」或「载入站内已有游戏」，所以修改已有游戏时也可以先载入
+            <code>stardust-hop.json</code>，改完再导出替换。
+          </p>
+        </section>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="new-game">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 04 · 添加新游戏（手写 JSON）</h2>
+          <p>
+            每款游戏就是 <code>src/content/games/</code> 下的一个 JSON 文件。放进去就自动收录到「全部游戏」页，
+            不需要在任何列表里登记。
+          </p>
+
+          <h3>第 1 步：新建游戏文件</h3>
+          <p>
+            在 <code>src/content/games/</code> 里新建 <code>&lt;slug&gt;.json</code>。文件名就是网址里的
+            <code>#/game/&lt;slug&gt;</code>，也会作为游戏的唯一标识。
+          </p>
+          <div class="callout">
+            <strong>[i] slug 规则：</strong>
+            只能用小写英文字母、数字和连字符（比如 <code>my-cat-game</code>），以字母或数字开头；全站不能重复。
+            不要用中文、空格或下划线。文件名与 JSON 里的 <code>slug</code> 字段请保持一致。
+          </div>
+          <p>最省事的做法是把 <code>docs/templates/game.template.json</code>（或 <code>stardust-hop.json</code>）复制一份，重命名为你的 slug，再逐项修改。</p>
+
+          <h3>第 2 步：填写内容（完整示例）</h3>
+          <p>下面是一份可以直接使用的最小完整示例，把 <code>my-game</code> 换成你的 slug：</p>
+          <div class="codeblock">
+            <p class="codeblock__title">文件：<code>src/content/games/my-game.json</code></p>
+            <pre><code>{
+  "slug": "my-game",
+  "title": "我的小游戏",
+  "subtitle": "一句话副标题",
+  "summary": "一两句话介绍这款游戏：玩法、风格、一局多长。",
+  "platform": "Windows / 网页",
+  "tags": ["休闲", "解谜"],
+  "version": "v0.1.0",
+  "releaseDate": "2026-12-18",
+  "developer": "你的名字",
+  "size": "30 MB",
+  "format": "ZIP",
+  "accent": "#66c0f4",
+  "cover": "/images/games/my-game/cover.jpg",
+  "hero": "/images/games/my-game/hero.jpg",
+  "gallery": [
+    {
+      "src": "/images/games/my-game/01.jpg",
+      "caption": "第一张截图的说明",
+      "alt": "截图的文字描述（给读屏软件用）"
+    },
+    {
+      "src": "/images/games/my-game/02.jpg",
+      "caption": "第二张截图的说明",
+      "alt": "第二张截图的文字描述"
+    }
+  ],
+  "content": [
+    { "type": "heading", "text": "关于这款游戏" },
+    {
+      "type": "paragraph",
+      "text": "这是一款 **轻量解谜** 小游戏，一局大约 5 分钟。支持 [我的主页](https://example.com)。"
+    },
+    {
+      "type": "list",
+      "items": ["30 个手工关卡", "支持键盘与触屏", "没有广告和内购"]
+    },
+    { "type": "image", "src": "/images/games/my-game/03.jpg", "caption": "实机画面", "alt": "游戏实机截图" }
+  ],
+  "downloads": [
+    {
+      "label": "下载 Windows 版 v0.1.0",
+      "url": "https://example.com/my-game/download.zip",
+      "platform": "Windows 10 / 11 (64 位)",
+      "version": "v0.1.0",
+      "size": "30 MB",
+      "format": "ZIP",
+      "note": "安装说明或提取码（可选）",
+      "recommended": true
+    },
+    {
+      "label": "在线试玩",
+      "url": "https://example.com/my-game/play",
+      "platform": "网页浏览器"
+    }
+  ],
+  "links": [
+    { "label": "开发日志", "url": "https://example.com/my-game/devlog" }
+  ]
+}</code></pre>
+            <button type="button" class="copy-btn" data-copy>复制</button>
+          </div>
+
+          <h3>第 3 步：字段说明</h3>
+          <p>只有 3 项是必填的：<code>title</code>、<code>cover</code>、至少 1 个带 <code>url</code> 的 <code>downloads</code>。其余不填也不会报错，只是页面上不显示。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段</th>
+                  <th>类型</th>
+                  <th>必填</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>slug</code></td>
+                  <td>字符串</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>唯一标识；省略时取文件名。小写字母、数字、连字符</td>
+                </tr>
+                <tr>
+                  <td><code>title</code></td>
+                  <td>字符串</td>
+                  <td><span class="pill">必填</span></td>
+                  <td>游戏名，显示在卡片、榜单、详情页标题</td>
+                </tr>
+                <tr>
+                  <td><code>subtitle</code></td>
+                  <td>字符串</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>一句话副标题，显示在精选轮播、悬停详情卡、详情页</td>
+                </tr>
+                <tr>
+                  <td><code>summary</code></td>
+                  <td>字符串</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>简介，显示在悬停详情卡与详情页</td>
+                </tr>
+                <tr>
+                  <td><code>platform</code></td>
+                  <td>字符串</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>平台，如 <code>"Windows / 网页"</code>；多个平台用 <code>/</code> 分隔，「全部游戏」页会拆成筛选项</td>
+                </tr>
+                <tr>
+                  <td><code>tags</code></td>
+                  <td>字符串数组</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>类型标签，如 <code>["休闲", "解谜"]</code>；也用于筛选</td>
+                </tr>
+                <tr>
+                  <td><code>version</code> <code>releaseDate</code></td>
+                  <td>字符串</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>版本号、发布日期（建议 <code>YYYY-MM-DD</code>）</td>
+                </tr>
+                <tr>
+                  <td><code>developer</code></td>
+                  <td>字符串</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>开发者，显示在详情页「游戏信息」</td>
+                </tr>
+                <tr>
+                  <td><code>size</code> <code>format</code></td>
+                  <td>字符串</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>文件大小（如 <code>"30 MB"</code>）、格式（如 <code>"ZIP"</code>）</td>
+                </tr>
+                <tr>
+                  <td><code>accent</code></td>
+                  <td>字符串</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>十六进制颜色，如 <code>"#66c0f4"</code>，用作详情页小色块</td>
+                </tr>
+                <tr>
+                  <td><code>cover</code></td>
+                  <td>字符串</td>
+                  <td><span class="pill">必填</span></td>
+                  <td>封面图路径，用于卡片、榜单缩略图、悬停详情卡、详情页</td>
+                </tr>
+                <tr>
+                  <td><code>hero</code></td>
+                  <td>字符串</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>详情页顶部大图；不填时自动用 <code>cover</code></td>
+                </tr>
+                <tr>
+                  <td><code>gallery</code></td>
+                  <td>对象数组</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>截图图集：<code>{ src, caption?, alt? }</code>，点击可放大查看</td>
+                </tr>
+                <tr>
+                  <td><code>content</code></td>
+                  <td>数组</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>图文介绍区块，按顺序显示，详见下方</td>
+                </tr>
+                <tr>
+                  <td><code>video</code></td>
+                  <td>对象</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>B站视频：<code>{ bvid, page?, title?, cover?, credit? }</code></td>
+                </tr>
+                <tr>
+                  <td><code>downloads</code></td>
+                  <td>对象数组</td>
+                  <td><span class="pill">至少 1 项</span></td>
+                  <td>下载按钮列表，每项必须有 <code>url</code>，详见下方</td>
+                </tr>
+                <tr>
+                  <td><code>links</code></td>
+                  <td>对象数组</td>
+                  <td><span class="pill pill--opt">可选</span></td>
+                  <td>相关链接：<code>{ label, url }</code>，显示在详情页侧边</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>图文介绍 <code>content</code> 区块</h3>
+          <p><code>content</code> 是一个数组，每一项是一个区块，按书写顺序从上到下显示。支持 9 种类型：</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>type</th>
+                  <th>写法</th>
+                  <th>效果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>heading</code></td>
+                  <td><code>{ "type": "heading", "text": "玩法特色", "level": 2 }</code></td>
+                  <td>小标题，<code>level</code> 可填 2 或 3（默认 2）</td>
+                </tr>
+                <tr>
+                  <td><code>paragraph</code></td>
+                  <td><code>{ "type": "paragraph", "text": "一段正文……" }</code></td>
+                  <td>段落，支持行内标记（见下）</td>
+                </tr>
+                <tr>
+                  <td><code>list</code></td>
+                  <td><code>{ "type": "list", "items": ["特色一", "特色二"], "ordered": false }</code></td>
+                  <td>列表；<code>ordered: true</code> 变成带编号的有序列表</td>
+                </tr>
+                <tr>
+                  <td><code>quote</code></td>
+                  <td><code>{ "type": "quote", "text": "一句话", "cite": "出处" }</code></td>
+                  <td>引用块</td>
+                </tr>
+                <tr>
+                  <td><code>image</code></td>
+                  <td><code>{ "type": "image", "src": "/images/…", "caption": "说明", "alt": "描述" }</code></td>
+                  <td>单张插图，点击放大</td>
+                </tr>
+                <tr>
+                  <td><code>gallery</code></td>
+                  <td><code>{ "type": "gallery", "columns": 2, "images": [{ "src": "…", "caption": "…" }] }</code></td>
+                  <td>图集网格，<code>columns</code> 为 2 或 3</td>
+                </tr>
+                <tr>
+                  <td><code>bilibili</code></td>
+                  <td><code>{ "type": "bilibili", "bvid": "BV1xxxxxxxxx", "title": "视频标题" }</code></td>
+                  <td>在正文中再嵌入一个 B 站视频</td>
+                </tr>
+                <tr>
+                  <td><code>code</code></td>
+                  <td><code>{ "type": "code", "code": "键位说明……", "language": "text" }</code></td>
+                  <td>代码 / 等宽文本块，带复制按钮</td>
+                </tr>
+                <tr>
+                  <td><code>divider</code></td>
+                  <td><code>{ "type": "divider" }</code></td>
+                  <td>一条分隔线</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="codeblock">
+            <p class="codeblock__title">正文里可以用的行内标记（写在 <code>paragraph</code>、<code>list</code>、<code>quote</code> 的 <code>text</code> 里）</p>
+            <pre><code>**加粗文字**                 →  加粗文字
+`行内代码`                   →  行内代码
+[链接文字](https://example.com)   →  可点击的链接
+[站内页面](/game/stardust-hop)    →  跳到另一款游戏的详情页</code></pre>
+            <button type="button" class="copy-btn" data-copy>复制</button>
+          </div>
+
+          <h3>下载链接 <code>downloads</code></h3>
+          <p>详情页的按钮只是打开你填的 <code>url</code>（新标签页打开）。站点不托管游戏文件，也不统计下载量；文件可以放在 GitHub Releases、网盘、itch.io 或你自己的服务器上。</p>
+          <div class="codeblock">
+            <p class="codeblock__title">示例：两个下载项，第一个是主推按钮</p>
+            <pre><code>"downloads": [
+  {
+    "label": "下载 Windows 版 v0.1.0",
+    "url": "https://github.com/C-BoRong/nooklet/releases/download/v0.1.0/my-game-win.zip",
+    "platform": "Windows 10 / 11 (64 位)",
+    "version": "v0.1.0",
+    "size": "30 MB",
+    "format": "ZIP",
+    "note": "解压即玩，无需安装",
+    "recommended": true
+  },
+  {
+    "label": "在线试玩",
+    "url": "https://example.com/my-game/play",
+    "platform": "网页浏览器"
+  }
+]</code></pre>
+            <button type="button" class="copy-btn" data-copy>复制</button>
+          </div>
+          <ul>
+            <li>详情页顶部最显眼的深色主按钮 = 第一个 <code>recommended: true</code> 的下载项；如果都没勾选，就用第一项。</li>
+            <li>其余下载项会出现在下方的「更多下载」列表里。</li>
+            <li><code>platform</code>、<code>version</code>、<code>size</code>、<code>format</code>、<code>note</code> 都是可选的补充说明。</li>
+            <li><code>url</code> 不能留空；填 <code>https://…</code> 外链，或者站内文件路径（比如 <code>/downloads/my-game.zip</code>，文件放进 <code>public/downloads/</code>）。</li>
+          </ul>
+
+          <h3>B 站视频 <code>video</code></h3>
+          <div class="codeblock">
+            <p class="codeblock__title">可选：在详情页显示一个视频（访客点击后才加载播放器）</p>
+            <pre><code>"video": {
+  "bvid": "BV1xxxxxxxxx",
+  "page": 1,
+  "title": "游戏预告片",
+  "cover": "/images/games/my-game/video-cover.jpg",
+  "credit": "视频作者 / 来源署名"
+}</code></pre>
+            <button type="button" class="copy-btn" data-copy>复制</button>
+          </div>
+          <p class="muted">
+            <code>bvid</code> 是 B 站视频 BV 号（视频网址里 <code>/video/</code> 后面那串，以 <code>BV</code> 开头）；
+            <code>cover</code> 不填时使用渐变色海报。也可以把 B 站视频放在 <code>content</code> 里的 <code>bilibili</code> 区块。
+          </p>
+
+          <h3>第 4 步：校验并上线</h3>
+          <p>保存文件后运行 <code>npm run check</code> 检查 JSON（见第 08 节），通过后提交推送（见第 09 节）。想让新游戏出现在主页，继续看第 06 节。</p>
+        </section>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="images">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 05 · 图片与路径</h2>
+          <p>
+            把图片放进 <code>public/images/games/&lt;slug&gt;/</code>，文件夹名与游戏的 slug 一致。
+            然后在 JSON 里写以 <code>/images/games/&lt;slug&gt;/</code> 开头的路径。
+          </p>
+          <div class="codeblock">
+            <p class="codeblock__title">推荐的图片目录与尺寸</p>
+            <pre><code>public/images/games/my-game/
+├─ cover.jpg     封面      比例 460:215（建议 920×430 或更大）  ← 必填
+├─ hero.jpg      主视觉    比例约 1920:780（建议 1920×780 以上） ← 可选，不填用封面
+├─ 01.jpg        截图      16:9（建议 1280×720 以上）          ← 可选
+├─ 02.jpg
+└─ 03.jpg</code></pre>
+            <button type="button" class="copy-btn" data-copy>复制</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>用途</th>
+                  <th>字段</th>
+                  <th>比例 / 建议尺寸</th>
+                  <th>显示位置</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>封面</td>
+                  <td><code>cover</code></td>
+                  <td>460:215，建议 920×430 以上</td>
+                  <td>游戏卡片、精选轮播、榜单缩略图、悬停详情卡、详情页</td>
+                </tr>
+                <tr>
+                  <td>主视觉</td>
+                  <td><code>hero</code></td>
+                  <td>约 1920×780，建议 1920×780 以上</td>
+                  <td>详情页顶部 <code>Fig 1.</code> 大图；不填用 <code>cover</code></td>
+                </tr>
+                <tr>
+                  <td>截图</td>
+                  <td><code>gallery[].src</code>、<code>content</code> 的 <code>image</code> / <code>gallery</code></td>
+                  <td>16:9，建议 1280×720 以上</td>
+                  <td>详情页「游戏截图」与正文，点击可放大</td>
+                </tr>
+                <tr>
+                  <td>视频封面</td>
+                  <td><code>video.cover</code></td>
+                  <td>16:9</td>
+                  <td>详情页「游戏视频」海报</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>路径怎么写</h3>
+          <ul>
+            <li>站内图片：写 <code>/images/games/my-game/cover.jpg</code>。不要写 <code>public/</code>，也不要在前面加仓库名；站点会自动处理 GitHub Pages 的子路径。</li>
+            <li>外链图片：直接写完整网址，如 <code>https://i.example.com/cover.jpg</code>。</li>
+            <li>支持 <code>.jpg</code> <code>.jpeg</code> <code>.png</code> <code>.webp</code> <code>.svg</code>。</li>
+            <li>文件名建议只用<strong>小写英文字母、数字和连字符</strong>，扩展名要和实际文件一致（线上服务器区分大小写，<code>Cover.JPG</code> 与 <code>cover.jpg</code> 是两个文件）。</li>
+            <li>图片不显示时，页面会自动显示「<code>[ ! ] 图片未找到</code>」占位图，提醒你路径写错了。</li>
+          </ul>
+          <div class="callout">
+            <strong>[i] 压缩建议：</strong>
+            封面尽量控制在 300 KB 以内、截图 500 KB 以内，优先用 JPG 或 WebP。图片太大不会报错，但访客打开会变慢。
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="homepage">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 06 · 编排主页 homepage.json</h2>
+          <p>
+            <code>src/content/homepage.json</code> 决定主页显示什么、按什么顺序显示。它<strong>只写游戏的 slug</strong>，
+            不写任何文案——标题、简介、封面都会从对应的游戏 JSON 里读取。
+          </p>
+          <div class="codeblock">
+            <p class="codeblock__title">文件：<code>src/content/homepage.json</code></p>
+            <pre><code>{
+  "featured": ["stardust-hop", "my-game"],
+  "tabs": [
+    { "label": "编辑推荐", "games": ["my-game", "stardust-hop"] },
+    { "label": "新游上架", "games": ["my-game"] }
+  ]
+}</code></pre>
+            <button type="button" class="copy-btn" data-copy>复制</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>字段</th>
+                  <th>作用</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>featured</code></td>
+                  <td>
+                    主页顶部「<code>[+] 精选推荐</code>」3 列轮播。数组顺序就是轮播顺序，<strong>每 3 个自动分一页</strong>。
+                    写成 <code>[]</code> 时主页不显示轮播区。
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>tabs</code></td>
+                  <td>
+                    主页「<code>[+] 热门榜单</code>」模块。每个对象是一个 Tab：<code>label</code> 是 Tab 名称（随意起），
+                    <code>games</code> 是这个榜单里的游戏 slug，顺序完全由你排。Tab 数量、名称、顺序都随意。
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>规则</h3>
+          <ul>
+            <li>只写 slug，例如 <code>"stardust-hop"</code>；slug 必须已经存在于 <code>src/content/games/</code> 里。</li>
+            <li><strong>没被 <code>homepage.json</code> 提到的游戏不会出现在主页</strong>，但仍然会出现在「全部游戏」页，详情页也能直接打开。</li>
+            <li>同一个游戏可以同时出现在 <code>featured</code> 和多个 <code>tabs</code> 里；但同一个数组里重复写同一个 slug 会被忽略（并给出警告）。</li>
+            <li>写了不存在的 slug 不会让构建失败：运行时自动忽略，构建日志与浏览器控制台会给出警告。</li>
+            <li>旧版的 <code>hero</code> 字段已经废弃；如果文件里还有它，会被忽略，不报错。</li>
+            <li>主页榜单列表鼠标悬停（或键盘聚焦）某一行的游戏时，会弹出详情卡，移开就消失；手机上不弹浮层，点击直接进入详情页。</li>
+          </ul>
+          <div class="callout">
+            <strong>[i] 不想手改？</strong>
+            打开<a href="https://c-borong.github.io/nooklet/#/editor?mode=homepage" target="_blank" rel="noopener noreferrer">主页编排器</a>：给精选排序、增删榜单 Tab，然后下载 <code>homepage.json</code> 覆盖原文件即可。
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="edit-delete">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 07 · 修改与删除已有游戏</h2>
+
+          <h3>修改一款游戏</h3>
+          <ol class="steps">
+            <li>打开 <code>src/content/games/&lt;slug&gt;.json</code>，直接改对应的字段，保存。</li>
+            <li>如果要改的是图片，用同名文件替换 <code>public/images/games/&lt;slug&gt;/</code> 里的图片即可（或者改 JSON 里的路径）。</li>
+            <li>运行 <code>npm run dev</code> 在本地看效果，确认后提交并推送。</li>
+          </ol>
+          <div class="callout callout--warn">
+            <strong>[!] 改 slug 要改三处：</strong>
+            文件名 <code>&lt;旧slug&gt;.json</code> → <code>&lt;新slug&gt;.json</code>、JSON 里的 <code>"slug"</code> 字段、以及
+            <code>homepage.json</code> 里所有引用它的地方；图片文件夹名和路径可改可不改（不改也能用）。
+          </div>
+
+          <h3>删除一款游戏</h3>
+          <ol class="steps">
+            <li>删除 <code>src/content/games/&lt;slug&gt;.json</code>。</li>
+            <li>从 <code>src/content/homepage.json</code> 的 <code>featured</code> 和每个 <code>tabs[].games</code> 里删掉这个 slug。</li>
+            <li>（可选）删除图片文件夹 <code>public/images/games/&lt;slug&gt;/</code>。</li>
+            <li>提交并推送，等待自动部署完成。</li>
+          </ol>
+          <div class="callout">
+            <strong>[i] 想换掉示例游戏？</strong>
+            仓库自带的《星尘跳跃》（<code>stardust-hop</code>）是演示用的占位内容，它的下载和链接都是 <code>example.com</code> 占位地址。
+            正式发布时按上面的步骤删除它（同时删掉 <code>public/images/games/stardust-hop/</code>），再添加你自己的游戏即可。
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="local">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 08 · 本地预览与校验</h2>
+          <p>
+            需要先安装 <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Node.js</a> 18 或更高版本（推荐 20 / 22）。
+            在终端里进入项目文件夹后运行：
+          </p>
+          <div class="codeblock">
+            <p class="codeblock__title"><span class="prompt">$</span> 本地开发与检查命令</p>
+            <pre><code>cd C:\Users\brong\Documents\默认项目\nooklet
+
+npm install      # 第一次使用才需要：安装依赖
+npm run dev      # 启动本地预览 http://127.0.0.1:5173 ，改文件会自动刷新
+npm run check    # 只校验 src/content 下的 JSON，几秒出结果
+npm run build    # 内容校验 + 类型检查 + 打包到 dist/
+npm run preview  # 预览打包后的结果 http://127.0.0.1:4173
+
+# 停止正在运行的命令：在终端按 Ctrl + C</code></pre>
+            <button type="button" class="copy-btn" data-copy>复制</button>
+          </div>
+          <p>
+            <code>npm run check</code> 会检查：JSON 语法错误、重复或非法的 slug、必填字段（<code>title</code>、<code>cover</code>、至少一个带合法 url 的下载项）、
+            B 站 BV 号格式、<code>content</code> 区块类型与必要字段、<code>homepage.json</code> 的结构。
+            出错时会指出文件和字段，例如：
+          </p>
+          <div class="codeblock">
+            <p class="codeblock__title">校验报错示例</p>
+            <pre><code>✖ 内容校验失败，共 1 处错误：
+  - games/my-game.json: 缺少必填字段 "title"（游戏名）</code></pre>
+            <button type="button" class="copy-btn" data-copy>复制</button>
+          </div>
+          <div class="callout">
+            <strong>[i] 关于警告：</strong>
+            「引用了不存在的 slug」只是警告，不会中断构建；但如果你发现主页少了某个游戏，多半就是这个原因。
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="publish">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 09 · 发布上线</h2>
+          <p>
+            线上站点：<a href="https://c-borong.github.io/nooklet/" target="_blank" rel="noopener noreferrer">https://c-borong.github.io/nooklet/</a>
+            &nbsp;·&nbsp; 仓库：<a href="https://github.com/C-BoRong/nooklet" target="_blank" rel="noopener noreferrer">github.com/C-BoRong/nooklet</a>
+          </p>
+          <p>只要改动进入 GitHub 仓库的 <code>main</code> 分支，<code>.github/workflows/deploy.yml</code> 就会自动执行：安装依赖 → 校验内容 → 打包 → 部署到 GitHub Pages。通常 1–2 分钟生效。</p>
+
+          <h3 id="publish-git">方式一：本地提交并推送（推荐）</h3>
+          <div class="codeblock">
+            <p class="codeblock__title"><span class="prompt">$</span> 在 nooklet 目录下执行</p>
+            <pre><code>npm run check                 # 先确认 JSON 没问题（可选但推荐）
+git add -A
+git commit -m "content: 添加新游戏 my-game"
+git push origin main</code></pre>
+            <button type="button" class="copy-btn" data-copy>复制</button>
+          </div>
+          <p>
+            推送后打开 <a href="https://github.com/C-BoRong/nooklet/actions" target="_blank" rel="noopener noreferrer">Actions 页面</a>
+            查看最新一次运行是否为绿色 ✓。变成绿色后，打开线上站点并按 <code>Ctrl + F5</code> 强制刷新即可看到新内容。
+          </p>
+
+          <h3 id="publish-web">方式二：在 GitHub 网页上直接改（不用装软件）</h3>
+          <p>适合只改文字、链接或 <code>homepage.json</code>：</p>
+          <ol class="steps">
+            <li>打开 <a href="https://github.com/C-BoRong/nooklet" target="_blank" rel="noopener noreferrer">github.com/C-BoRong/nooklet</a> 并登录你的账号。</li>
+            <li>点进要改的文件，例如 <code>src/content/games/stardust-hop.json</code>。</li>
+            <li>点右上角的<strong>铅笔图标</strong>（Edit this file）进入编辑模式，修改文字。</li>
+            <li>点右上角 <strong>Commit changes…</strong>，填一句说明（如「更新星尘跳跃介绍」），再点 <strong>Commit changes</strong>。</li>
+            <li>等待 1–2 分钟，GitHub Actions 自动重新部署。</li>
+          </ol>
+          <p><strong>在网页上新增文件：</strong></p>
+          <ul>
+            <li>新建游戏 JSON：进入 <code>src/content/games/</code> → 右上角 <strong>Add file → Create new file</strong> → 文件名填 <code>my-game.json</code>，粘贴 JSON 内容 → Commit。</li>
+            <li>上传图片：进入 <code>public/images/games/</code> → <strong>Add file → Upload files</strong> → 先把图片拖进一个名为 <code>my-game</code> 的文件夹（或先在该目录新建文件夹）→ Commit。</li>
+            <li>注意：网页上传单个文件不能超过 25 MB；大文件请用 Git 命令，或者直接把下载地址指向 GitHub Releases / 网盘。</li>
+          </ul>
+
+          <h3>发布后确认</h3>
+          <ul>
+            <li>主页：<a href="https://c-borong.github.io/nooklet/#/" target="_blank" rel="noopener noreferrer">/nooklet/#/</a></li>
+            <li>全部游戏：<a href="https://c-borong.github.io/nooklet/#/games" target="_blank" rel="noopener noreferrer">/nooklet/#/games</a></li>
+            <li>某款游戏详情：<code>https://c-borong.github.io/nooklet/#/game/&lt;slug&gt;</code></li>
+            <li>如果 Actions 显示红色 ✗：点进那次运行，展开失败的步骤查看报错，多数是 JSON 少逗号 / 多逗号 / 缺必填字段，改完再提交一次即可。</li>
+          </ul>
+        </section>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="faq">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 10 · 常见问题</h2>
+
+          <details class="faq">
+            <summary>新加的游戏没出现在主页？</summary>
+            <div class="faq__body">
+              <p>主页只显示 <code>homepage.json</code> 里写到的东西。请检查：</p>
+              <ul>
+                <li><code>src/content/homepage.json</code> 的 <code>featured</code> 或某个 <code>tabs[].games</code> 里是否写入了它的 slug；</li>
+                <li>slug 拼写是否和文件名完全一致（小写、连字符）；</li>
+                <li>改动是否已经 push 到 <code>main</code>，并且 Actions 已经运行完成；</li>
+                <li>它是应该出现在「全部游戏」页（<code>#/games</code>）而不是主页吗？没被主页引用的游戏只在全部游戏页出现。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>图片不显示，或者显示「[ ! ] 图片未找到」？</summary>
+            <div class="faq__body">
+              <ul>
+                <li>图片是否真的在 <code>public/images/games/&lt;slug&gt;/</code> 里，文件名、扩展名、大小写是否和 JSON 里写的一模一样；</li>
+                <li>JSON 路径是否写成了 <code>/images/games/my-game/cover.jpg</code>——<strong>不要</strong>带 <code>public/</code> 前缀，也不要以 <code>/nooklet/</code> 开头（站点会自动加）；</li>
+                <li>图片是外链的话，网址能否在浏览器里直接打开；</li>
+                <li>刚换过图片的话，等部署完成后用 <code>Ctrl + F5</code> 强制刷新，排除浏览器缓存。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>校验报错：JSON 语法错误 / 缺少必填字段？</summary>
+            <div class="faq__body">
+              <ul>
+                <li>每条属性之间用英文逗号分隔，<strong>最后一项后面不要加逗号</strong>；</li>
+                <li>引号必须是英文半角 <code>"</code>，不能用中文引号；</li>
+                <li>字符串里的换行不能用真正的回车，请写成 <code>\n</code> 或拆成多个段落区块；</li>
+                <li>必填三项：<code>title</code>、<code>cover</code>、<code>downloads</code>（至少一项且带 <code>url</code>）；</li>
+                <li>拿不准时把内容贴进<a href="https://c-borong.github.io/nooklet/#/editor" target="_blank" rel="noopener noreferrer">游戏编辑器</a>，或运行 <code>npm run check</code> 看具体文件与字段。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>警告「missing slug」是什么意思？</summary>
+            <div class="faq__body">
+              <p><code>homepage.json</code> 里写了一个在 <code>src/content/games/</code> 里找不到的 slug。它会被自动忽略，页面不会坏，但那个位置就少一个游戏。把 slug 拼对、补上对应的 JSON 文件，或者从 <code>homepage.json</code> 里删掉它即可。</p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>已经 push 了，线上怎么没变化？</summary>
+            <div class="faq__body">
+              <ul>
+                <li>打开 <a href="https://github.com/C-BoRong/nooklet/actions" target="_blank" rel="noopener noreferrer">Actions</a> 看最新一次运行：还在转圈就再等等（通常 1–2 分钟）；红色 ✗ 就点进去看报错。</li>
+                <li>确认你 push 的分支是 <code>main</code>，并且 commit 已经出现在仓库首页。</li>
+                <li>确认是推送了新 commit，而不是只改了本地文件没提交。</li>
+                <li>部署成功后按 <code>Ctrl + F5</code> 或换无痕窗口访问，排除缓存。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>下载按钮点了没反应 / 能直接把游戏压缩包上传到网站吗？</summary>
+            <div class="faq__body">
+              <p>下载按钮只是在新标签页打开 <code>downloads[].url</code> 里填的网址，本身不托管文件。如果点了没反应，检查 <code>url</code> 是否为空或写错（需要以 <code>https://</code> 或 <code>http://</code> 开头，或者是以 <code>/</code> 开头的站内文件路径）。</p>
+              <p>如果确实想把文件放在这个仓库里，可以放进 <code>public/downloads/</code>，然后 <code>url</code> 写 <code>/downloads/你的文件.zip</code>；但 GitHub 仓库不适合放太大的文件，更推荐把游戏上传到 GitHub Releases（仓库右侧 Releases → Draft a new release → 上传附件，再把附件的下载链接填到 <code>url</code>）、网盘或 itch.io。</p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>怎么换成我自己的站名？暗色模式要手动开吗？</summary>
+            <div class="faq__body">
+              <p>站名、标语、署名改 <code>src/content/site.json</code>（见第 02 节）。顶部的块状像素字标 <code>NOOKLET</code> 在 <code>src/components/AsciiWordmark.vue</code> 里逐字母定义，只支持 N/O/K/L/E/T 六个字母。</p>
+              <p>站点会自动跟随电脑 / 手机系统的浅色或深色模式，不需要也不能手动切换；系统切换主题时网页会实时跟着变。</p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>编辑器里的内容怎么保存？</summary>
+            <div class="faq__body">
+              <p>编辑器不会联网保存。请在页面右侧的 JSON 或下载按钮导出文件，然后按第 09 节把它放到仓库里（或直接在 GitHub 网页上替换文件内容）。导出后建议再用 <code>npm run check</code> 或导入功能确认一次。</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- ============================================================ -->
+        <section class="doc-section" id="checklist">
+          <h2><span class="marker" aria-hidden="true">[+]</span> 11 · 发布前检查清单</h2>
+          <p>每次修改内容后，可以按这份清单逐项确认（勾选状态只保存在当前页面，不会被记录）：</p>
+          <div class="checklist">
+            <label><input type="checkbox" /><span>游戏 JSON 放在 <code>src/content/games/&lt;slug&gt;.json</code>，文件名与 <code>slug</code> 一致且只用小写字母、数字、连字符</span></label>
+            <label><input type="checkbox" /><span>填了必填项：<code>title</code>、<code>cover</code>、至少一个带 <code>url</code> 的 <code>downloads</code></span></label>
+            <label><input type="checkbox" /><span>封面、主视觉、截图已放进 <code>public/images/games/&lt;slug&gt;/</code>，JSON 路径以 <code>/images/games/&lt;slug&gt;/</code> 开头</span></label>
+            <label><input type="checkbox" /><span>占位外链 <code>https://example.com/...</code> 已全部换成真实地址</span></label>
+            <label><input type="checkbox" /><span>想让游戏上主页：<code>homepage.json</code> 的 <code>featured</code> / <code>tabs</code> 里已写入正确 slug</span></label>
+            <label><input type="checkbox" /><span>本地 <code>npm run check</code> 通过、<code>npm run dev</code> 预览无误</span></label>
+            <label><input type="checkbox" /><span>已 <code>git push origin main</code>（或在 GitHub 网页上 Commit），Actions 最新运行显示绿色 ✓</span></label>
+            <label><input type="checkbox" /><span>线上站点 <code>Ctrl + F5</code> 后确认主页、全部游戏页、详情页与图片、下载按钮都正常</span></label>
+          </div>
+        </section>
+
+        <footer class="doc-footer">
+          <p>NOOKLET · 小游戏窝 — 内容修改指南。更详细的字段说明见仓库里的 <code>docs/添加游戏.md</code>。</p>
+          <p>
+            <a href="https://c-borong.github.io/nooklet/" target="_blank" rel="noopener noreferrer">线上站点</a> ·
+            <a href="https://c-borong.github.io/nooklet/#/editor" target="_blank" rel="noopener noreferrer">游戏编辑器</a> ·
+            <a href="https://github.com/C-BoRong/nooklet" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      ;(function () {
+        // 代码块复制按钮
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var block = btn.closest('.codeblock')
+            var code = block ? block.querySelector('pre code') : null
+            if (!code) return
+            var text = code.textContent
+            function done() {
+              var old = btn.textContent
+              btn.textContent = '已复制 ✓'
+              btn.classList.add('is-done')
+              setTimeout(function () {
+                btn.textContent = old === '已复制 ✓' ? '复制' : old
+                btn.classList.remove('is-done')
+              }, 1600)
+            }
+            function fallback() {
+              var ta = document.createElement('textarea')
+              ta.value = text
+              ta.setAttribute('readonly', '')
+              ta.style.position = 'fixed'
+              ta.style.opacity = '0'
+              document.body.appendChild(ta)
+              ta.select()
+              try {
+                document.execCommand('copy')
+                done()
+              } catch (e) {
+                btn.textContent = '请手动复制'
+              }
+              document.body.removeChild(ta)
+            }
+            if (navigator.clipboard && window.isSecureContext) {
+              navigator.clipboard.writeText(text).then(done, fallback)
+            } else {
+              fallback()
+            }
+          })
+        })
+
+        // 目录高亮当前章节
+        var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'))
+        if (links.length && 'IntersectionObserver' in window) {
+          var map = {}
+          links.forEach(function (a) {
+            map[a.getAttribute('href').slice(1)] = a
+          })
+          var visible = {}
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                visible[entry.target.id] = entry.isIntersecting
+              })
+              var activeId = ''
+              links.forEach(function (a) {
+                var id = a.getAttribute('href').slice(1)
+                if (!activeId && visible[id]) activeId = id
+              })
+              if (!activeId) return
+              links.forEach(function (a) {
+                a.classList.toggle('is-active', a === map[activeId])
+              })
+            },
+            { rootMargin: '-80px 0px -65% 0px', threshold: 0 },
+          )
+          links.forEach(function (a) {
+            var target = document.getElementById(a.getAttribute('href').slice(1))
+            if (target) observer.observe(target)
+          })
+        }
+      })()
+    </script>
+  </body>
+</html>
