@@ -4885,3 +4885,135 @@ body {
     font-size: 15px;
   }
 }
+
+/* ==========================================================================
+   自动黑暗模式：跟随系统 prefers-color-scheme（无需手动开关）
+   暖黑画布 #141212 + 奶油文字 #f3f0f0；面板以更浅一档的暖灰区分层次；
+   主按钮反转为奶油底墨字；保留全部层级与 ASCII 点缀。
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f3f0f0;
+    --ink-deep: #ffffff;
+    --charcoal: #e7e3e3;
+    --body: #d6d2d2;
+    --mute: #a6a2a2;
+    --stone: #8f8b8b;
+    --ash: #706c6c;
+    --canvas: #141212;
+    --soft: #1c1a1a;
+    --card: #262323;
+    --dark: #0f0e0e;
+    --dark-elev: #2a2727;
+    --hairline: rgba(253, 252, 252, 0.14);
+    --hairline-strong: #7c7878;
+    --on-dark: #f3f0f0;
+    --on-dark-mute: #a6a2a2;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  /* 主按钮 / toast / 播放按钮：在暗色下反转为奶油底 + 墨字 */
+  .btn-primary,
+  .toast,
+  .bili__play {
+    color: var(--canvas);
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    background: var(--ink-deep);
+    border-color: var(--ink-deep);
+    color: var(--canvas);
+  }
+
+  .bili__poster--has-cover .bili__play {
+    background: var(--ink);
+    color: var(--canvas);
+  }
+
+  .bili__poster--has-cover:hover .bili__play {
+    background: var(--ink-deep);
+  }
+
+  /* 浅灰面板上的悬停 / 选中态：暗色下改为提亮一档 */
+  .rank-row:hover,
+  .rank-row:focus-visible {
+    background: rgba(253, 252, 252, 0.06);
+  }
+
+  .rank-row.is-active,
+  .rank-row.is-active:hover {
+    background: var(--card);
+  }
+
+  .filter-chip:hover {
+    background: rgba(253, 252, 252, 0.06);
+  }
+
+  .filter-chip.is-active {
+    background: var(--card);
+  }
+
+  .carousel__dot:hover {
+    background: var(--card);
+  }
+
+  .preview__tags .tag {
+    background: var(--card);
+  }
+
+  /* 表单控件 */
+  .input,
+  .select,
+  .textarea {
+    border-color: rgba(253, 252, 252, 0.22);
+  }
+
+  .input:hover,
+  .select:hover,
+  .textarea:hover {
+    border-color: var(--hairline-strong);
+  }
+
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    outline: 1px solid var(--ink);
+    border-color: var(--ink);
+    background: var(--soft);
+  }
+
+  .input::placeholder,
+  .textarea::placeholder {
+    color: var(--ash);
+  }
+
+  .ordered-item__name--missing {
+    color: #ff8a80;
+  }
+
+  .code-block__copy:hover,
+  .lightbox__close:hover,
+  .lightbox__nav:hover:not(:disabled) {
+    background: var(--card);
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--canvas);
+  }
+
+  /* 内容区图片在暗色下保持可见边界 */
+  .capsule__frame,
+  .preview__cover-link,
+  .figure__img,
+  .gallery-shot,
+  .prose-image,
+  .bili__stage {
+    border-color: rgba(253, 252, 252, 0.16);
+  }
+}
